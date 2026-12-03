@@ -1687,7 +1687,7 @@ contactForm?.addEventListener("submit", (event) => {
   const subject = encodeURIComponent(`Project inquiry from ${name}`);
   const bodyText = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`);
 
-  window.location.href = `mailto:berzahgames@gmail.com?subject=${subject}&body=${bodyText}`;
+  window.location.href = `mailto:info@berzahgames.com?subject=${subject}&body=${bodyText}`;
   if (formNote) {
     formNote.textContent = "Your email app should open with the message prepared.";
   }
