@@ -1,0 +1,20 @@
+{
+  "A musket with area damage: when the bullet hits an opponent, everyone around him within 260 cm is knocked down too. A shot that hits nobody is wasted. Never hits teammates. 3 shots, then reloads.": "범위 피해를 주는 머스킷입니다. 총알이 상대에게 맞으면 그 주변 260cm 안에 있는 상대도 모두 넘어집니다. 빗나간 탄은 소모되며 아군은 맞지 않습니다. 세 발을 쏜 뒤 재장전합니다.",
+  "An axe thrown in a straight line. Knocks down the opponent it hits.": "직선으로 날아가는 도끼에 맞은 상대는 넘어집니다.",
+  "Caltrops": "마름쇠",
+  "Feint / turn": "페인트 / 방향 전환",
+  "Flank Officer Sabre": "측면 장교의 세이버",
+  "Hanger": "행어 단검",
+  "Hwando": "환도",
+  "Khopesh": "코페시",
+  "Kord Langes Messer": "코르드 랑에스 메서",
+  "Overhead kick on a high ball": "높이 뜬 공을 오버헤드 킥으로 슛",
+  "Pulls an opponent in with the whip and knocks them down.": "채찍으로 상대를 끌어당겨 넘어뜨립니다.",
+  "Punch · swing the sword · fire the pistol · throw the bomb": "주먹질 · 검 휘두르기 · 권총 발사 · 폭탄 던지기",
+  "Sabre of Charlemagne": "샤를마뉴의 세이버",
+  "Shogun": "쇼군",
+  "Snowy grass": "눈 덮인 잔디",
+  "The ball is not glued to your feet: you push it ahead with each touch. Hold shoot to charge power, pass along the ground or lob it into the box. Strike the ball first time for a volley; a high ball is headed, and a quick double tap turns it into an overhead kick. A well-timed feint slips past every tackle.": "공이 발에 붙어 다니지 않습니다. 터치할 때마다 공을 앞으로 밀어냅니다. 슛 버튼을 길게 눌러 힘을 모으고, 땅볼 패스나 페널티 박스로 띄우는 패스를 할 수 있습니다. 공을 받자마자 차면 발리 슛, 높이 뜬 공은 헤딩, 버튼을 빠르게 두 번 누르면 오버헤드 킥이 됩니다. 타이밍을 잘 맞춘 페인트로 태클을 피할 수 있습니다.",
+  "Throws a fire pot. Knocks down everyone in the blast and leaves fire burning on the ground for 2.5 s.": "불항아리를 던집니다. 폭발 범위의 모든 상대를 넘어뜨리고 바닥에 2.5초 동안 불을 남깁니다.",
+  "with brawling and weapons": "난투와 무기가 있는 축구"
+}
