@@ -15,19 +15,18 @@ from opencc import OpenCC
 
 ROOT = Path(__file__).resolve().parent
 LANGUAGES = {
-    "tr": "tr", "fr": "fr", "de": "de", "es-ES": "es", "nl": "nl",
+    "fr": "fr", "de": "de", "es-ES": "es", "nl": "nl",
     "ja": "ja", "ko": "ko", "nb": "no", "pl": "pl", "pt-BR": "pt",
     "ru": "ru", "zh-Hans": "zh", "zh-Hant": "zh", "th": "th",
 }
 VIKING_AXE = dict(zip(LANGUAGES, (
-    "Viking Baltası", "Hache viking", "Wikingeraxt", "Hacha vikinga",
+    "Hache viking", "Wikingeraxt", "Hacha vikinga",
     "Vikingbijl", "ヴァイキングの斧", "바이킹 도끼", "Vikingøks",
     "Topór wikingów", "Machado viking", "Топор викингов",
     "维京战斧", "維京戰斧", "ขวานไวกิง",
 )))
 SECTION_KEYS = ("What is Ottocup?", "Fact sheet", "Gameplay", "The Teams", "Controls")
 SECTION_NAMES = {
-    "tr": ("Ottocup nedir?", "Oyun künyesi", "Oynanış", "Takımlar", "Kontroller"),
     "fr": ("Qu’est-ce qu’Ottocup ?", "Fiche technique", "Jouabilité", "Les équipes", "Commandes"),
     "de": ("Was ist Ottocup?", "Spieldaten", "Spielablauf", "Die Teams", "Steuerung"),
     "es-ES": ("¿Qué es Ottocup?", "Ficha técnica", "Jugabilidad", "Los equipos", "Controles"),

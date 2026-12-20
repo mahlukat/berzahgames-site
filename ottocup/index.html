@@ -450,13 +450,13 @@ for (const t of TAKIMLAR) {
         <div class="hava"><span class="ikon">${t.saha.ikon}</span><span><span class="weather-name">${esc(t.saha.hava)}</span>${!t.saha.acik ? ` <span class="kucuk">· <span class="weather-intensity">intensity</span> ${t.saha.yagis}</span>` : ""}</span></div>` : ""}
       </div>
     </div>
-    <div class="kadro"><div class="bolum-baslik">Squad</div><div class="sira">${t.kadro.map(o => `<div class="oyuncu">
+    <div class="kadro"><div class="sira">${t.kadro.map(o => `<div class="oyuncu">
       <div class="res">${teamImage(o.resim)}</div>
       ${b ? `<svg height="30"><text x="50%" y="24" text-anchor="middle" font-family="${esc(b.font)}" font-weight="${b.kalin}" font-size="${Math.round(20 * b.olcek)}"
         class="oyuncu-ad" ${b.cizgi ? 'data-cizgi="1"' : `stroke="${KONTUR}"`} stroke-width="3" paint-order="stroke fill" stroke-linejoin="round">${esc(o.yerli)}</text></svg>` : ""}
       ${o.latin !== o.yerli ? `<div class="latin">${esc(o.latin)}</div>` : `<div class="latin">&nbsp;</div>`}
       <div class="bilgi">${o.boy ? o.boy + " cm" : ""}${o.hiz ? " · speed ×" + o.hiz : ""}</div></div>`).join("")}</div></div>
-    ${t.poster ? `<div class="poster"><div class="bolum-baslik">Team screen (in game)</div>${teamImage(t.poster, 'width="1600" height="900"')}</div>` : ""}`;
+    ${t.poster ? `<div class="poster">${teamImage(t.poster, 'width="1600" height="900"')}</div>` : ""}`;
   kart.querySelector(".ad").textContent = t.name;
   liste.appendChild(kart);
   ciz(t, kart);

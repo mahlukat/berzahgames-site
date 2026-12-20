@@ -40,7 +40,7 @@
       if (next !== request) return;
       const catalog = catalogs.get(code);
       for (const { node, key, children } of messages) {
-        if (code !== "en" && node === supportedLanguages) {
+        if (code !== "en" && node === supportedLanguages && code !== "tr") {
           const names = new Intl.DisplayNames([code], { type: "language", languageDisplay: "standard" });
           const sortedNames = Object.keys(languages).map(language => names.of(language));
           node.textContent = new Intl.ListFormat(code).format(sortedNames.sort(new Intl.Collator(code).compare));
