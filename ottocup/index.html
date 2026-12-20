@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ottocup: Illustrated Street Football - Press Kit</title>
+<style>
+  :root { --kagit: #f3ead6; --kart: #fffaf0; --murekkep: #2b2118; --soluk: #7a6a58; --cizgi: #d8c9ad; --vurgu: #a3361f; }
+  * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  @page { size: A4; margin: 8mm; }
+  @media print {
+    /* kapak: ortada logo; her takim kendi sayfasinda, ekrandaki genis dizilimle (zoom ile A4'e sigar) */
+    body { background: var(--kagit); }
+    .oyun-logo { padding: 4mm 0 2mm; }
+    .oyun-logo img { width: 120mm; }
+    main { display: block; padding: 0; max-width: none; zoom: .66; break-before: page; }
+    .bolum { zoom: .66; max-width: none; margin: 0; }
+    .bolum + .bolum { break-before: page; }
+    html body .bolum .kutu { break-inside: avoid; }
+    html body .kart { break-inside: avoid; margin: 0; }
+    html body .kart + .kart { break-before: page; }
+    /* A4 dikey: ekrandaki iki sutunlu dizilim, zoom ile sigar; kadro ve poster sinirli boyda */
+    html body .oyuncu .res { height: 210px; }
+    html body .oyuncu .res img { max-height: 210px; }
+    html body .poster img { width: auto; max-width: 100%; max-height: 280px; margin: 0 auto; }
+    html body .izgara .hukumdar img { max-height: 230px; }
+    html body .saha .doku { width: 140px; height: 140px; }
+  }
+  body { margin: 0; background: var(--kagit); color: var(--murekkep); font: 15px/1.4 "Segoe UI", system-ui, sans-serif; }
+  header { position: sticky; top: 0; z-index: 5; background: #2b2118; color: #f3ead6; padding: 12px 24px; display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+  .berzah { text-align: center; padding: 10px 16px 0; font-family: inherit; }
+  .berzah img { width: 150px; height: auto; display: block; margin: 0 auto 2px; }
+  .berzah a { color: #3a2a5a; font-size: 13px; text-decoration: none; letter-spacing: .04em; }
+  .berzah.son { padding: 18px 16px 14px; break-inside: avoid; }
+  .berzah.son img { width: 190px; }
+  .oyun-logo { text-align: center; padding: 22px 16px 6px; }
+  .oyun-logo img { width: min(520px, 80vw); height: auto; }
+  header h1 { font-size: 18px; margin: 0 auto 0 0; font-weight: 600; }
+  header .durum { font-size: 13px; color: #d9c7a3; }
+  button { font: inherit; border: 1px solid var(--cizgi); background: var(--kart); color: var(--murekkep); border-radius: 6px; padding: 6px 12px; cursor: pointer; }
+  button:hover { border-color: var(--murekkep); }
+  header button.ana { background: var(--vurgu); border-color: var(--vurgu); color: #fff; font-weight: 600; }
+  main { padding: 20px 24px 60px; display: flex; flex-direction: column; gap: 22px; max-width: 1240px; margin: 0 auto; }
+  .ust-sira { display: grid; grid-template-columns: 1fr 1.25fr; }
+  .ust-sira > .sol { border-right: 1px solid var(--cizgi); }
+  .bolum-baslik { font-size: 11px; color: var(--soluk); text-transform: uppercase; letter-spacing: .5px; margin-bottom: 4px; }
+  .ikili { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 6px 14px 8px; }
+  /* kart duzeni (2026-12-20): 3 sutunlu izgara, ayni cerceveli kutular, her kutunun basligi ortada ustte */
+  .izgara { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 10px 14px 6px; }
+  .izgara .kutu { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; }
+  .izgara .kutu > .bolum-baslik { margin-bottom: 4px; }
+  .kimlik-ust { display: flex; align-items: center; justify-content: center; gap: 16px; }
+  .kimlik .logo { width: 104px; height: 104px; }
+  .kimlik .logo img { max-width: 80px; max-height: 80px; }
+  .kimlik .bayrak img { width: 118px; }
+  .kimlik .ulke { font-size: 18px; font-weight: 700; }
+  .kimlik .kilic img { width: 190px; }
+  .kimlik .renkler { padding: 4px 0 0; justify-content: center; gap: 14px; }
+  .kimlik .renk i { width: 46px; height: 24px; }
+  .izgara .hukumdar { height: auto; flex: 1; display: flex; align-items: center; }
+  .izgara .hukumdar img { max-height: 270px; max-width: 100%; }
+  .izgara svg.besgen { width: 100%; max-width: 320px; height: auto; }
+  .yetenek-k .resim img { max-width: 260px; max-height: 80px; display: block; }
+  .yetenek-k .adi, .saha .adi { font-weight: 700; font-size: 16px; }
+  .yetenek-k .acik { font-size: 13px; }
+  .yetenek-k .olcu { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; }
+  .yetenek-k .olcu span { font-size: 11px; border-radius: 4px; padding: 1px 6px; }
+  .izgara .kale img { width: 100%; border-radius: 6px; display: block; }
+  .saha .doku { width: 170px; height: 170px; border-radius: 6px; background-size: cover; border: 1px solid rgba(0,0,0,.2); }
+  .saha .hava { justify-content: center; }
+  .kutu { border: 1px solid var(--cizgi); border-radius: 8px; background: #f6eedd; padding: 8px 10px; }
+  .kale img { width: 100%; border-radius: 6px; display: block; }
+  .saha-ic { display: grid; grid-template-columns: 96px 1fr; gap: 10px; align-items: center; }
+  .saha-ic .doku { width: 96px; height: 96px; border-radius: 6px; background-size: cover; border: 1px solid rgba(0,0,0,.2); }
+  .hava { display: flex; align-items: center; gap: 8px; margin-top: 4px; }
+  .hava .ikon { display: inline-flex; }
+  .kadro { padding: 10px 14px 6px; border-top: 1px solid var(--cizgi); background: #efe5cf; }
+  .kadro .sira { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+  .oyuncu { text-align: center; }
+  .oyuncu .res { height: 200px; display: flex; align-items: flex-end; justify-content: center; }
+  .oyuncu .res img { max-height: 200px; max-width: 100%; }
+  .oyuncu svg { display: block; width: 100%; overflow: visible; }
+  .oyuncu .latin { font: 600 12.5px Bahnschrift, "Segoe UI", sans-serif; letter-spacing: .4px; }
+  .oyuncu .bilgi { font-size: 11px; color: var(--soluk); }
+  .kart { background: var(--kart); border: 1px solid var(--cizgi); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; }
+  .kart.degisti { border-color: var(--vurgu); box-shadow: 0 0 0 2px var(--vurgu) inset; }
+  .serit { height: 54px; display: flex; align-items: center; padding: 0 14px; gap: 12px; position: relative; }
+  .serit .ikinci { position: absolute; left: 0; right: 0; bottom: 0; height: 12px; }
+  .serit .ad { font-weight: 700; font-size: 16px; letter-spacing: .3px; position: relative; }
+  .poster { padding: 8px 12px 12px; border-top: 1px solid var(--cizgi); }
+  .poster img { display: block; width: 100%; border-radius: 4px; }
+  .baslik { background: #e9dfc8; border-bottom: 1px solid var(--cizgi); padding: 6px 10px 4px; text-align: center; }
+  .baslik svg { display: block; width: 100%; overflow: visible; }
+  .govde { display: grid; grid-template-columns: 96px 1fr 150px; gap: 12px; padding: 12px 14px 4px; align-items: start; }
+  .logo { width: 96px; height: 96px; border-radius: 8px; background: #e9dfc8; display: grid; place-items: center; }
+  .logo img { max-width: 92px; max-height: 92px; }
+  .hukumdar { height: 170px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; }
+  .hukumdar img { max-height: 150px; max-width: 100%; }
+  .yan { display: flex; flex-direction: column; gap: 10px; align-items: center; }
+  .bayrak img { width: 120px; border: 1px solid rgba(0,0,0,.25); display: block; }
+  .kilic { text-align: center; }
+  .kilic img { width: 140px; display: block; margin: 0 auto 2px; }
+  .yetenek { margin: 6px 14px 4px; padding: 8px 10px; border: 1px solid var(--cizgi); border-radius: 8px; background: #f6eedd;
+             display: grid; grid-template-columns: 84px 1fr; gap: 10px; align-items: center; }
+  .yetenek .resim { width: 84px; height: 64px; display: grid; place-items: center; }
+  .yetenek .resim img { max-width: 84px; max-height: 64px; }
+  .yetenek .ust { font-size: 11px; color: var(--soluk); text-transform: uppercase; letter-spacing: .5px; }
+  .yetenek .adi { font-weight: 700; font-size: 15px; }
+  .yetenek .adi span { font-weight: 400; font-size: 12px; color: var(--soluk); }
+  .yetenek .acik { font-size: 12.5px; margin: 2px 0 4px; }
+  .yetenek .olcu { display: flex; flex-wrap: wrap; gap: 4px; }
+  .yetenek .olcu b { font-weight: 600; }
+  .yetenek .olcu span { font-size: 11px; background: #e9dfc8; border-radius: 4px; padding: 1px 6px; }
+  .ulke { font-size: 16px; font-weight: 600; }
+  .kucuk { font-size: 12px; color: var(--soluk); text-align: center; }
+  .renkler { padding: 4px 14px 14px; display: flex; gap: 18px; }
+  .renk { display: flex; align-items: center; gap: 8px; }
+  .renk i { width: 64px; height: 30px; border-radius: 6px; border: 1px solid rgba(0,0,0,.25); display: inline-block; }
+  .renk label { font-size: 13px; color: var(--soluk); }
+  .not { padding: 0 24px; font-size: 13px; color: var(--soluk); }
+  /* giris, oynanis, takimlar ve tuslar bolumleri (2026-12-20): kartlarla ayni cerceve, kartus baslik, icinde kutular */
+  .bolum { max-width: 1240px; margin: 0 auto 22px; }
+  .bolum .kartus h2 { margin: 0; font: 700 30px Lora, serif; color: #1d3470; letter-spacing: 1.5px; text-transform: uppercase; }
+  .bolum .ic { padding: 6px 18px 10px; font-size: 15px; line-height: 1.55; }
+  .bolum .ic > p { margin: 0 0 10px; }
+  .bolum .giris-yazi { font-size: 16.5px; text-align: justify; }
+  .bolum .kisaca { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 12px; }
+  .bolum .kisaca .kutu { align-items: center; text-align: center; display: flex; flex-direction: column; }
+  .bolum .kisaca b { font-size: 16px; }
+  .bolum .ikiye { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .bolum .kutu > .bolum-baslik { display: table; margin: 0 auto 8px; }
+  .bolum .kutu p { margin: 0 0 6px; font-size: 14px; }
+  .bolum .kutu ul { margin: 0; padding-left: 18px; font-size: 14px; }
+  .bolum table.kunye td:first-child { width: 30%; font-weight: 700; }
+  .bolum .ekranlar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .bolum .ekranlar img { width: 100%; height: auto; display: block; border: 2px solid #6a4a1a; border-radius: 3px; }
+  .bolum .fragman { text-align: center; font-size: 15px; }
+  .bolum .fragman a, .bolum table.kunye a { color: #1d3a7a; }
+  .bolum table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .bolum th { text-align: left; font: 600 12px Lora, serif; text-transform: uppercase; letter-spacing: .8px; color: #7a5a1c; border-bottom: 2px solid #b8862b; padding: 6px 8px; }
+  .bolum td { border-bottom: 1px solid rgba(122,90,28,.3); padding: 6px 8px; vertical-align: middle; }
+  .bolum td.tus { font-weight: 700; white-space: nowrap; }
+  .bolum .liste-logo { width: 34px; height: 34px; object-fit: contain; vertical-align: middle; }
+</style>
+<style>
+@font-face { font-family: Lora; font-weight: 400; src: url(assets/2f0de70df8ae.ttf); }
+@font-face { font-family: Lora; font-weight: 600; src: url(assets/7850da50ade6.ttf); }
+@font-face { font-family: Lora; font-weight: 700; src: url(assets/e24126e8c27f.ttf); }
+body { font-family: Lora, Georgia, serif; background: url(assets/816e50b0fadc.png) repeat, var(--kagit); background-size: 900px auto; }
+.kart, .bolum { border: 40px solid transparent; border-radius: 0; background: none; overflow: visible;
+        border-image: url(assets/02ea3e48d66c.png) 50 fill / 40px round; }
+.serit { display: none; }
+.baslik { background: none; border: 0; padding: 0 4px 0; }
+.baslik .kartus { border: 0 solid transparent; border-width: 0 64px; border-image: url(assets/49b83b369ec3.png) 0 56 fill / 0 64px stretch;
+        height: 92px; padding: 0; margin: 0 6px; display: flex; align-items: center; justify-content: center; gap: 22px; }
+.baslik .kartus svg { width: auto; flex: 0 0 auto; }
+.baslik .ayrac { height: 26px; background: url(assets/12c854695007.png) center / contain no-repeat; margin: 4px 0 2px; }
+.ust-sira > .sol, html body .ust-sira > .sol { border: 0; }
+.kutu, .yetenek { border: 16px solid transparent; border-radius: 0; background: none; padding: 2px 4px;
+        border-image: url(assets/04b24c93252d.png) 26 fill / 20px round; }
+.yetenek, .yetenek-k { border-image: url(assets/e6e241b4e4c6.png) 16 fill / 14px round; }
+.yetenek-k .olcu span { background: rgba(184,134,43,.18); }
+.bolum-baslik, .yetenek .ust { display: inline-block; height: 28px; color: #f6e7b8; font: 600 11.5px/32px Lora, serif;   /* satir 32 > kutu 28: yazi seridin ortasina iner */
+        letter-spacing: 1.2px; text-transform: uppercase; border: 0 solid transparent; border-width: 0 30px; white-space: nowrap;
+        border-image: url(assets/590900329325.png) 0 56 fill / 0 30px stretch; padding: 0 8px; margin: 0 0 6px; }
+.kadro { background: none; border-top: 0; }
+.kadro > .bolum-baslik, .poster > .bolum-baslik { display: table; margin: 0 auto 8px; }
+.poster { border-top: 0; }
+.logo { background: url(assets/9efd7c34f8c6.png) center / 100% 100% no-repeat; border-radius: 50%; }
+.logo img { max-width: 76px; max-height: 76px; }
+.renk i { border: 2px solid #b8862b; box-shadow: 0 0 0 1px #5a3d12; }
+.yetenek .olcu span { background: rgba(184,134,43,.18); }
+.oyuncu .latin { font: 600 12.5px Lora, serif; }
+</style>
+</head>
+<body>
+<div class="berzah"><img src="assets/77da7125a752.png" alt="Berzah Games"><a href="https://berzahgames.com">berzahgames.com</a></div>
+<div class="oyun-logo"><img src="assets/85571512bcf7.png" alt="Ottocup: Illustrated Street Football"></div>
+<section class="bolum" id="giris">
+  <div class="baslik"><div class="kartus"><h2>What is Ottocup?</h2></div><div class="ayrac"></div></div>
+  <div class="ic">
+    <p class="giris-yazi"><b>Ottocup: Illustrated Street Football</b> is an arcade street-football game drawn in the style of Ottoman
+    miniature painting. Every footballer is a paper cut-out puppet, every pitch is a painted page, and every match is watched from the
+    stands by a ruler on his throne, who throws power-ups onto the pitch and rewards great goals with a chest of treasure.</p>
+    <p class="giris-yazi">The football is quick and classic in feel: dribble with real foot touches, charge your shots, cross, volley,
+    head and strike overhead kicks. The rules, however, are loose. There is no referee and there are no goalkeepers. You may punch,
+    shoulder-charge and slide into your rivals, draw a sword, fire a pistol or unleash your nation's own special weapon. Every hit
+    has a price: a fallen player stays down, a knocked-out one sits out until the next kick-off.</p>
+    <p class="giris-yazi">Thirteen nations meet on the pitch, from the Ottomans and Byzantium to Japan, Korea and the Vikings. Each one
+    brings its own team, ruler, home ground, weather, goal, sword and special weapon.</p>
+    <div class="kisaca">
+      <div class="kutu"><div class="bolum-baslik">Genre</div><b>Arcade street football</b>with brawling and weapons</div>
+      <div class="kutu"><div class="bolum-baslik">Art style</div><b>Ottoman miniature</b>2D paper puppets on hand-painted pitches</div>
+      <div class="kutu"><div class="bolum-baslik">Matches</div><b>1 v 1 to 6 v 6</b>two halves, no goalkeepers</div>
+      <div class="kutu"><div class="bolum-baslik">Nations</div><b>13 nations, 15 teams</b>each with its own ruler and pitch</div>
+      <div class="kutu"><div class="bolum-baslik">Modes</div><b>Quick Match · Tournament</b>Training · Online</div>
+      <div class="kutu"><div class="bolum-baslik">Controls</div><b>Keyboard or gamepad</b>classic PC football layout</div>
+    </div>
+  </div>
+</section>
+<section class="bolum" id="kunye">
+  <div class="baslik"><div class="kartus"><h2>Fact sheet</h2></div><div class="ayrac"></div></div>
+  <div class="ic">
+    <div class="kutu"><table class="kunye"><tbody>
+      <tr><td>Title</td><td>Ottocup: Illustrated Street Football</td></tr>
+      <tr><td>Developer / Publisher</td><td>Berzah Games A.Ş.</td></tr>
+      <tr><td>Release date</td><td>23 December 2026</td></tr>
+      <tr><td>Platform</td><td>Windows PC (Steam)</td></tr>
+      <tr><td>Genre</td><td>Action, Sports, Casual, Indie</td></tr>
+      <tr><td>Players</td><td>Single-player; online PvP and co-op</td></tr>
+      <tr><td>Languages</td><td>English, French, German, Spanish, Dutch, Japanese, Korean, Norwegian, Polish, Brazilian Portuguese, Russian, Simplified Chinese, Traditional Chinese, Thai, Turkish</td></tr>
+      <tr><td>Steam</td><td><a href="https://store.steampowered.com/app/5471340/">store.steampowered.com/app/5471340</a></td></tr>
+      <tr><td>Website</td><td><a href="https://berzahgames.com">berzahgames.com</a></td></tr>
+      <tr><td>Press contact</td><td><a href="mailto:info@berzahgames.com">info@berzahgames.com</a></td></tr>
+      <tr><td>Social</td><td><a href="https://www.twitter.com/berzahgames">X / Twitter</a> · <a href="https://www.youtube.com/channel/UC5NpmKwfHExU89VbEROJSBQ">YouTube</a> · <a href="https://www.facebook.com/500535880773377">Facebook</a></td></tr>
+    </tbody></table></div>
+    <div class="kutu"><div class="bolum-baslik">About Berzah Games</div>
+      <p class="giris-yazi" style="margin:0">Berzah Games is an independent studio in Ankara, Turkey, founded in 2019 by Ali Can Meydan, a multidisciplinary
+      artist, 3D artist, technical director, illustrator, animator and game developer, who also drew the miniature art of Ottocup.
+      The studio works in Unreal Engine on original games, VR training and real-time simulations, and game-ready asset packs on Fab,
+      collaborating with creative and technical professionals from project to project. Earlier work includes the Steam racing game
+      <i>Rhythmic Retro Racer</i>, the medical VR training app <i>AirMed Sim</i> and the UE5 music video <i>Elçiler (Messengers)</i>.</p></div>
+    <div class="kutu fragman"><div class="bolum-baslik">Trailer</div>The announcement trailer and gameplay videos are on the
+      <a href="https://store.steampowered.com/app/5471340/">Steam store page</a>.</div>
+    <div class="kutu"><div class="bolum-baslik">Screenshots</div><div class="ekranlar">
+      <img src="assets/03c66587fdb9.jpg" alt=""><img src="assets/7323fea51add.jpg" alt=""><img src="assets/eaa48c3a28b2.jpg" alt="">
+      <img src="assets/0887848a8e5e.jpg" alt=""><img src="assets/aac5febcfe86.jpg" alt=""><img src="assets/85cb1bf4aec9.jpg" alt="">
+    </div></div>
+  </div>
+</section>
+<section class="bolum" id="oynanis">
+  <div class="baslik"><div class="kartus"><h2>Gameplay</h2></div><div class="ayrac"></div></div>
+  <div class="ic ikiye">
+    <div class="kutu"><div class="bolum-baslik">The match</div>
+      <p>Two halves; the teams change ends at half time. Every goal is followed by a replay and a kick-off, and everyone gets back on
+      their feet. No match ends in a draw: a level score brings <b>golden-goal extra time</b>, and if nobody scores, a <b>penalty
+      shootout</b>.</p></div>
+    <div class="kutu"><div class="bolum-baslik">On the ball</div>
+      <p>The ball is not glued to your feet: you push it ahead with each touch. Hold shoot to charge power, pass along the ground or
+      lob it into the box. Strike the ball first time for a volley; a high ball is headed, and a quick double tap turns it into an
+      overhead kick. A well-timed feint slips past every tackle.</p></div>
+    <div class="kutu"><div class="bolum-baslik">Air balls and the die</div>
+      <p>When a ball comes through the air, control jumps to the teammate nearest the landing spot, who runs and leaps on his own.
+      Shooting at an air ball rolls a <b>die</b>: 1 is a miss-hit, 6 is a full-power flaming shot. In front of goal the game slows
+      down into a comic-book panel: press shoot at the right moment.</p></div>
+    <div class="kutu"><div class="bolum-baslik">Super shot</div>
+      <p>The five-cell tower beside the scoreboard is your team's super-shot meter. It fills as you hit, tackle, pass and dribble.
+      When it is full, a powerful shot aimed at goal flies dead straight and knocks over every opponent in its path.</p></div>
+    <div class="kutu"><div class="bolum-baslik">Fighting</div>
+      <p>Three punches in a row floor an opponent; a shoulder charge knocks the ball loose; a slide tackle is clean only if you reach
+      the ball first. Players have health: the battered ones get bloodier, and a player who runs out of health sits out until the
+      next kick-off. The first fall knocks a player's hat off.</p></div>
+    <div class="kutu"><div class="bolum-baslik">Arms</div>
+      <p>Before kick-off each team picks <b>two items</b> from its armoury: the nation's special weapon, its sword, swords won from
+      royal gifts, a pistol or a Neft bomb. The items are handed out to the players automatically. Swords never break, they only
+      need sharpening after five swings.</p></div>
+    <div class="kutu"><div class="bolum-baslik">Special weapons</div>
+      <p>Every nation has its own weapon, from the Ottoman fuse bomb and the Viking throwing axe to Byzantine Greek fire; the
+      Janissaries carry their own area-damage musket. It is
+      carried by one player, fired with <b>R</b> (or by pushing the right stick) and has <b>three uses per half</b>.</p></div>
+    <div class="kutu"><div class="bolum-baslik">The ruler</div>
+      <p>The host nation's ruler watches from the stands, reacts to every chance and throws power-ups: an ewer to restore health, a
+      rose-water flask for speed. Score an extraordinary goal (an overhead kick, a long-range strike, a hat-trick, a super shot) and
+      he may open his treasure chest, often for a rare sword.</p></div>
+    <div class="kutu"><div class="bolum-baslik">Fouls</div>
+      <p>There is no referee, but the crowd sees everything. Players felled by bullets or repeated sword blows can win a free kick;
+      a brutal foul in the box may bring an angry crowd onto the pitch and a penalty.</p></div>
+    <div class="kutu"><div class="bolum-baslik">Modes</div>
+      <p><b>Quick Match:</b> pick two teams, play at once or customise size, length, pitch and rules. <b>Tournament:</b> beat every
+      nation one after another, from easiest to hardest; progress is saved. <b>Training:</b> tutorial, cross practice and free play.
+      <b>Online:</b> up to four human players.</p></div>
+  </div>
+</section>
+<section class="bolum" id="takimlar-giris">
+  <div class="baslik"><div class="kartus"><h2>The Teams</h2></div><div class="ayrac"></div></div>
+  <div class="ic">
+    <p class="giris-yazi">Every ready-made team has a fixed squad of six. Each team is rated from 1 to 5 in speed, power, accuracy,
+    stamina and hitpoints, always adding up to 15: teams differ in character, while the difficulty comes from the opponent's AI.</p>
+    <table id="takim-listesi"><thead><tr><th></th><th>Nation</th><th>Team</th><th>Ruler</th><th>Special ability</th><th>Sword</th></tr></thead><tbody></tbody></table>
+  </div>
+</section>
+<main id="liste"></main>
+<section class="bolum" id="tuslar">
+  <div class="baslik"><div class="kartus"><h2>Controls</h2></div><div class="ayrac"></div></div>
+  <div class="ic">
+    <p>All keys can be changed on the <b>Keys</b> page of the pause menu. There is no jump key: players jump for air balls on their own.</p>
+    <div class="kutu"><div class="bolum-baslik">Default keys</div>
+    <table><thead><tr><th>Action</th><th>Keyboard</th><th>Gamepad</th></tr></thead><tbody>
+      <tr><td>Move</td><td class="tus">Arrow keys</td><td class="tus">Left stick</td></tr>
+      <tr><td>Shoot (hold for power) · standing tackle without the ball · header on a high ball</td><td class="tus">D</td><td class="tus">B / Circle</td></tr>
+      <tr><td>Overhead kick on a high ball</td><td class="tus">D twice, quickly</td><td class="tus">B twice</td></tr>
+      <tr><td>Ground pass · switch player without the ball</td><td class="tus">S</td><td class="tus">A / Cross</td></tr>
+      <tr><td>Lob pass · slide tackle without the ball</td><td class="tus">A</td><td class="tus">X / Square</td></tr>
+      <tr><td>Sprint</td><td class="tus">E or Left Shift</td><td class="tus">RT / R2</td></tr>
+      <tr><td>Feint / turn</td><td class="tus">Left Alt</td><td class="tus">Right stick click</td></tr>
+      <tr><td>Punch · swing the sword · fire the pistol · throw the bomb</td><td class="tus">W</td><td class="tus">RB / R1</td></tr>
+      <tr><td>Nation's special weapon (fires where you run; on the pad, where you push)</td><td class="tus">R</td><td class="tus">Push the right stick</td></tr>
+      <tr><td>Cancel a charged shot or pass</td><td class="tus">Left Ctrl</td><td class="tus">—</td></tr>
+      <tr><td>Defensive stance (hold)</td><td class="tus">—</td><td class="tus">LT / L2</td></tr>
+      <tr><td>Lob (hold)</td><td class="tus">—</td><td class="tus">D-pad down</td></tr>
+    </tbody></table></div>
+    <div class="kutu" style="margin-top:12px"><div class="bolum-baslik">Fixed keys</div>
+    <table><thead><tr><th>Action</th><th>Keyboard</th><th>Gamepad</th></tr></thead><tbody>
+      <tr><td>Switch to the best-placed teammate (press again for the next)</td><td class="tus">Tab</td><td class="tus">LB / L1</td></tr>
+      <tr><td>Switch to the teammate nearest the ball</td><td class="tus">Y</td><td class="tus">—</td></tr>
+      <tr><td>Select footballer 1 – 4</td><td class="tus">F1 – F4</td><td class="tus">—</td></tr>
+      <tr><td>Change team tactic (defensive → balanced → attacking)</td><td class="tus">B</td><td class="tus">View</td></tr>
+      <tr><td>Celebrations</td><td class="tus">1 – 8</td><td class="tus">—</td></tr>
+      <tr><td>Pause menu</td><td class="tus">Esc or U</td><td class="tus">Menu</td></tr>
+    </tbody></table></div>
+  </div>
+</section>
+<div class="berzah son"><img src="assets/77da7125a752.png" alt="Berzah Games"><a href="https://berzahgames.com">berzahgames.com</a></div>
+<script>
+const TAKIMLAR = [{"id": 0, "row": "Rumeli", "name": "Lords of Rumelia", "country": "Ottomanistan", "logoName": "T_Logo_Rumeli", "logo": "assets/bf83c8f58d89.png", "baslik": {"yerli": "RUMELİ BEYLERİ", "en": "LORDS OF RUMELIA", "font": "Cambria", "kalin": 700, "olcek": 1.0, "cizgi": false}, "kadro": [{"satir": "Kaan_Yaman", "yerli": "İBRAHİM", "latin": "İBRAHİM", "boy": 183, "hiz": 1.1, "sut": 1, "yetenek": true, "resim": "assets/40a5f6234fe6.png"}, {"satir": "Volkan_Kurt", "yerli": "LÜTFİ", "latin": "LÜTFİ", "boy": 193, "hiz": 0.95, "sut": 1.05, "yetenek": true, "resim": "assets/002100b4cd15.png"}, {"satir": "Yusuf_Gunes", "yerli": "NİZAMEDDİN", "latin": "NİZAMEDDİN", "boy": 179, "hiz": 1, "sut": 1.06, "yetenek": true, "resim": "assets/c54d9e216c20.png"}, {"satir": "Tuncay_Eren", "yerli": "AVNİ", "latin": "AVNİ", "boy": 184, "hiz": 0.96, "sut": 1.14, "yetenek": true, "resim": "assets/8db93f1a6539.png"}, {"satir": "Can_Aksoy", "yerli": "HASAN", "latin": "HASAN", "boy": 172, "hiz": 1.1, "sut": 0.9, "yetenek": true, "resim": "assets/a0c52fc726f1.png"}, {"satir": "Hakan_Bulut", "yerli": "BAHİR", "latin": "BAHİR", "boy": 188, "hiz": 0.9, "sut": 1.15, "yetenek": true, "resim": "assets/4e73aadd9177.png"}], "poster": "assets/7cf3e9c55ff7.jpg", "puan": [5, 2, 2, 4, 2], "bayrak": "assets/3abb3cda4ae8.png", "hukumdar": "assets/4d14efe875b3.png", "unvan": "Sultan", "yetenek": {"satir": "Bomba", "en": "BOMB", "ad": "Fuse bomb", "aciklama": "Throws a fused bomb that explodes after 0.75 s, knocking down everyone in the blast, including the thrower's own team and the thrower.", "resim": "assets/cf4948f1fd26.png", "olcu": [["uses per half", "3"], ["per press", "1"], ["damage", "25"], ["knockdown", "1.6 s"], ["range", "650 cm"], ["area", "260 cm"]]}, "kaleAd": "Gate of Felicity (Bâbüssaâde)", "kaleMesh": "SM_Kale", "kale": "assets/26ed3f616c84.png", "saha": {"harita": "HaliSaha", "zemin": "Grass", "doku": "assets/fe005c99b45d.png", "dokuAd": "maviyesilzemin", "ikon": "<svg viewBox=\"0 0 40 40\" width=\"40\" height=\"40\"><g stroke=\"#E8A400\" stroke-width=\"3\" stroke-linecap=\"round\"><line x1=\"20\" y1=\"3\" x2=\"20\" y2=\"9\" transform=\"rotate(0 20 20)\"/><line x1=\"20\" y1=\"3\" x2=\"20\" y2=\"9\" transform=\"rotate(45 20 20)\"/><line x1=\"20\" y1=\"3\" x2=\"20\" y2=\"9\" transform=\"rotate(90 20 20)\"/><line x1=\"20\" y1=\"3\" x2=\"20\" y2=\"9\" transform=\"rotate(135 20 20)\"/><line x1=\"20\" y1=\"3\" x2=\"20\" y2=\"9\" transform=\"rotate(180 20 20)\"/><line x1=\"20\" y1=\"3\" x2=\"20\" y2=\"9\" transform=\"rotate(225 20 20)\"/><line x1=\"20\" y1=\"3\" x2=\"20\" y2=\"9\" transform=\"rotate(270 20 20)\"/><line x1=\"20\" y1=\"3\" x2=\"20\" y2=\"9\" transform=\"rotate(315 20 20)\"/></g><circle cx=\"20\" cy=\"20\" r=\"8\" fill=\"#FFC400\" stroke=\"#E8A400\" stroke-width=\"2\"/></svg>", "acik": true, "hava": "Clear", "yagis": 1.0}, "kilicAd": "Yataghan", "kilic": "assets/29d381ce0c2d.png", "a": [0.0369, 0.3564, 0.0024], "b": [0.8796, 0.552, 0.0044]}, {"id": 1, "row": "Anadolu", "name": "Lords of Anatolia", "country": "Ottomanistan", "logoName": "T_Logo_Anadolu", "logo": "assets/d09d5b88bd10.png", "baslik": {"yerli": "ANADOLU BEYLERİ", "en": "LORDS OF ANATOLIA", "font": "Cambria", "kalin": 700, "olcek": 1.0, "cizgi": false}, "kadro": [{"satir": "Burak_Erdem", "yerli": "DAVUT", "latin": "DAVUT", "boy": 178, "hiz": 0.97, "sut": 1.1, "yetenek": true, "resim": "assets/0f81269feda5.png"}, {"satir": "Emre_Tas", "yerli": "HÜSREV", "latin": "HÜSREV", "boy": 185, "hiz": 0.9, "sut": 1.12, "yetenek": true, "resim": "assets/7a427a83161b.png"}, {"satir": "Cenk_Ozer", "yerli": "EMİN", "latin": "EMİN", "boy": 171, "hiz": 1.04, "sut": 1.04, "yetenek": true, "resim": "assets/8381b2c49f2b.png"}, {"satir": "Ozan_Celik", "yerli": "MAHMUT", "latin": "MAHMUT", "boy": 182, "hiz": 0.93, "sut": 1.08, "yetenek": true, "resim": "assets/3f80a863b230.png"}, {"satir": "Arda_Polat", "yerli": "ABDÜLMECİT", "latin": "ABDÜLMECİT", "boy": 165, "hiz": 1.1, "sut": 0.95, "yetenek": true, "resim": "assets/fd3ea4cade1d.png"}, {"satir": "Ali_Korkmaz", "yerli": "TİMURTAŞ", "latin": "TİMURTAŞ", "boy": 174, "hiz": 1.01, "sut": 1, "yetenek": true, "resim": "assets/4cc22fa5fb5f.png"}], "poster": "assets/b8cde808cbc9.jpg", "puan": [2, 3, 2, 5, 3], "bayrak": "assets/3abb3cda4ae8.png", "hukumdar": "assets/4d14efe875b3.png", "unvan": "Sultan", "yetenek": {"satir": "Bomba", "en": "BOMB", "ad": "Fuse bomb", "aciklama": "Throws a fused bomb that explodes after 0.75 s, knocking down everyone in the blast, including the thrower's own team and the thrower.", "resim": "assets/cf4948f1fd26.png", "olcu": [["uses per half", "3"], ["per press", "1"], ["damage", "25"], ["knockdown", "1.6 s"], ["range", "650 cm"], ["area", "260 cm"]]}, "kaleAd": "Gate of Felicity (Bâbüssaâde)", "kaleMesh": "SM_Kale", "kale": "assets/26ed3f616c84.png", "saha": {"harita": "HaliSaha", "zemin": "Grass", "doku": "assets/fe005c99b45d.png", "dokuAd": "maviyesilzemin", "ikon": "<svg viewBox=\"0 0 40 40\" width=\"40\" height=\"40\"><g stroke=\"#E8A400\" stroke-width=\"3\" stroke-linecap=\"round\"><line x1=\"20\" y1=\"3\" x2=\"20\" y2=\"9\" transform=\"rotate(0 20 20)\"/><line x1=\"20\" y1=\"3\" x2=\"20\" y2=\"9\" transform=\"rotate(45 20 20)\"/><line x1=\"20\" y1=\"3\" x2=\"20\" y2=\"9\" transform=\"rotate(90 20 20)\"/><line x1=\"20\" y1=\"3\" x2=\"20\" y2=\"9\" transform=\"rotate(135 20 20)\"/><line x1=\"20\" y1=\"3\" x2=\"20\" y2=\"9\" transform=\"rotate(180 20 20)\"/><line x1=\"20\" y1=\"3\" x2=\"20\" y2=\"9\" transform=\"rotate(225 20 20)\"/><line x1=\"20\" y1=\"3\" x2=\"20\" y2=\"9\" transform=\"rotate(270 20 20)\"/><line x1=\"20\" y1=\"3\" x2=\"20\" y2=\"9\" transform=\"rotate(315 20 20)\"/></g><circle cx=\"20\" cy=\"20\" r=\"8\" fill=\"#FFC400\" stroke=\"#E8A400\" stroke-width=\"2\"/></svg>", "acik": true, "hava": "Clear", "yagis": 1.0}, "kilicAd": "Yataghan", "kilic": "assets/29d381ce0c2d.png", "a": [0.0176, 0.9473, 0.807], "b": [0, 0.4508, 0.2747]}, {"id": 7, "row": "AVR_Kartal", "name": "Iron Eagles", "country": "Alemannistan", "logoName": "T_Logo_Kartal", "logo": "assets/eca22e835829.png", "baslik": {"yerli": "EISERNE ADLER", "en": "IRON EAGLES", "font": "Cambria", "kalin": 700, "olcek": 1.0, "cizgi": false}, "kadro": [{"satir": "ALM_Hans", "yerli": "HANS", "latin": "HANS", "boy": 184, "hiz": 0.91, "sut": 1.12, "yetenek": true, "resim": "assets/0f53073f0430.png"}, {"satir": "ALM_Otto", "yerli": "OTTO", "latin": "OTTO", "boy": 182, "hiz": 0.93, "sut": 1.06, "yetenek": true, "resim": "assets/631af37f02e4.png"}, {"satir": "ALM_Friedrich", "yerli": "FRIEDRICH", "latin": "FRIEDRICH", "boy": 190, "hiz": 0.85, "sut": 1.1, "yetenek": false, "resim": "assets/bf4641a60dfc.png"}, {"satir": "ALM_Sepp", "yerli": "SEPP", "latin": "SEPP", "boy": 178, "hiz": 0.97, "sut": 1.06, "yetenek": false, "resim": "assets/3e8dfd090fa0.png"}, {"satir": "ALM_Konrad", "yerli": "KONRAD", "latin": "KONRAD", "boy": 188, "hiz": 0.87, "sut": 1.12, "yetenek": true, "resim": "assets/4a6eef36d7fe.png"}, {"satir": "ALM_Dieter", "yerli": "DIETER", "latin": "DIETER", "boy": 186, "hiz": 0.89, "sut": 1.04, "yetenek": false, "resim": "assets/a28fa14ecf54.png"}], "poster": "assets/40051be87c30.jpg", "puan": [2, 5, 3, 2, 3], "bayrak": "assets/eeac739f471f.png", "hukumdar": "assets/d1602aaee78a.png", "unvan": "Kaiser", "yetenek": {"satir": "Arbalet", "en": "CROSSBOW", "ad": "Crossbow (piercing bolt)", "aciklama": "A very fast bolt that hits every opponent in its line once and passes on, stopping at the wall.", "resim": "assets/d798af62e136.png", "olcu": [["uses per half", "3"], ["per press", "1"], ["damage", "20"], ["knockdown", "1.2 s"], ["range", "2200 cm"], ["area", "20 cm"]]}, "kaleAd": "German castle gate", "kaleMesh": "SM_Kale_ALM", "kale": "assets/8e300d5166e0.png", "saha": {"harita": "ALM_field", "zemin": "Grass", "doku": "assets/fe005c99b45d.png", "dokuAd": "maviyesilzemin", "ikon": "<svg viewBox=\"0 0 40 40\" width=\"40\" height=\"40\"><g stroke=\"#E8A400\" stroke-width=\"3\" stroke-linecap=\"round\"><line x1=\"20\" y1=\"3\" x2=\"20\" y2=\"9\" transform=\"rotate(0 20 20)\"/><line x1=\"20\" y1=\"3\" x2=\"20\" y2=\"9\" transform=\"rotate(45 20 20)\"/><line x1=\"20\" y1=\"3\" x2=\"20\" y2=\"9\" transform=\"rotate(90 20 20)\"/><line x1=\"20\" y1=\"3\" x2=\"20\" y2=\"9\" transform=\"rotate(135 20 20)\"/><line x1=\"20\" y1=\"3\" x2=\"20\" y2=\"9\" transform=\"rotate(180 20 20)\"/><line x1=\"20\" y1=\"3\" x2=\"20\" y2=\"9\" transform=\"rotate(225 20 20)\"/><line x1=\"20\" y1=\"3\" x2=\"20\" y2=\"9\" transform=\"rotate(270 20 20)\"/><line x1=\"20\" y1=\"3\" x2=\"20\" y2=\"9\" transform=\"rotate(315 20 20)\"/></g><circle cx=\"20\" cy=\"20\" r=\"8\" fill=\"#FFC400\" stroke=\"#E8A400\" stroke-width=\"2\"/></svg>", "acik": true, "hava": "Clear", "yagis": 1.0}, "kilicAd": "Kord Langes Messer", "kilic": "assets/dcf10f8eb4e9.png", "a": [0.9473, 0.7529, 0.15], "b": [0.0999, 0.0999, 0.0999]}, {"id": 8, "row": "AVR_Aslan", "name": "Knights of the Holy Grail", "country": "Anglistan", "logoName": "T_Logo_Aslan", "logo": "assets/516a9c72eba8.png", "baslik": {"yerli": "KNIGHTS OF THE HOLY GRAIL", "en": null, "font": "Cambria", "kalin": 700, "olcek": 1.0, "cizgi": false}, "kadro": [{"satir": "ING_Robin", "yerli": "ROBIN", "latin": "ROBIN", "boy": 174, "hiz": 1.01, "sut": 1.1, "yetenek": true, "resim": "assets/4d520ec26a36.png"}, {"satir": "ING_George", "yerli": "GEORGE", "latin": "GEORGE", "boy": 184, "hiz": 0.91, "sut": 1.12, "yetenek": false, "resim": "assets/0f837a030ad6.png"}, {"satir": "ING_Henry", "yerli": "HENRY", "latin": "HENRY", "boy": 186, "hiz": 0.89, "sut": 1.08, "yetenek": false, "resim": "assets/e10f267cf596.png"}, {"satir": "ING_Edward", "yerli": "EDWARD", "latin": "EDWARD", "boy": 182, "hiz": 0.93, "sut": 1.04, "yetenek": false, "resim": "assets/c5b982ba68ad.png"}, {"satir": "ING_William", "yerli": "WILLIAM", "latin": "WILLIAM", "boy": 180, "hiz": 0.95, "sut": 1.1, "yetenek": false, "resim": "assets/b679c59071bc.png"}, {"satir": "ING_Arthur", "yerli": "ARTHUR", "latin": "ARTHUR", "boy": 178, "hiz": 0.97, "sut": 1.02, "yetenek": false, "resim": "assets/ba6ed99f6695.png"}], "poster": "assets/b94d6c791282.jpg", "puan": [2, 2, 4, 3, 4], "bayrak": "assets/d697022dc816.png", "hukumdar": "assets/1780b6d0ed75.png", "unvan": "Queen", "yetenek": {"satir": "UzunYay", "en": "LONGBOW", "ad": "Longbow (homing arrow)", "aciklama": "One arrow per press. Locks on to the ball carrier in range (or the nearest opponent) and curves in flight.", "resim": "assets/7d0292e5ece4.png", "olcu": [["uses per half", "3"], ["per press", "1"], ["damage", "20"], ["knockdown", "1.2 s"], ["range", "4500 cm"], ["area", "16 cm"]]}, "kaleAd": "English castle gate", "kaleMesh": "SM_Kale_ING", "kale": "assets/03fcf66ee8b6.png", "saha": {"harita": "ING_field", "zemin": "Muddy grass", "doku": "assets/fe005c99b45d.png", "dokuAd": "maviyesilzemin", "ikon": "<svg viewBox=\"0 0 40 40\" width=\"40\" height=\"40\"><path d=\"M10 24a7 7 0 0 1 1-14 9 9 0 0 1 17 2 6 6 0 0 1 1 12z\" fill=\"#8A97A6\"/><g stroke=\"#2F7FD8\" stroke-width=\"2.5\" stroke-linecap=\"round\"><line x1=\"13\" y1=\"28\" x2=\"11\" y2=\"34\"/><line x1=\"20\" y1=\"28\" x2=\"18\" y2=\"34\"/><line x1=\"27\" y1=\"28\" x2=\"25\" y2=\"34\"/></g></svg>", "acik": false, "hava": "Rain", "yagis": 1.0}, "kilicAd": "Flank Officer Sabre", "kilic": "assets/7f2ce41448c0.png", "a": [0.7991, 0.1195, 0.1195], "b": [1, 1, 1]}, {"id": 10, "row": "AVR_Fransa", "name": "Knights of the Sacred Lily", "country": "Frankistan", "logoName": "T_Logo_Fransa", "logo": "assets/3686afd419a3.png", "baslik": {"yerli": "CHEVALIERS DU LYS SACRÉ", "en": "KNIGHTS OF THE SACRED LILY", "font": "Cambria", "kalin": 700, "olcek": 1.0, "cizgi": false}, "kadro": [{"satir": "French_01", "yerli": "JEAN", "latin": "JEAN", "boy": 179, "hiz": 1.1, "sut": 0.98, "yetenek": true, "resim": "assets/b56568ef5ba0.png"}, {"satir": "French_02", "yerli": "PIERRE", "latin": "PIERRE", "boy": 188, "hiz": 0.95, "sut": 1.12, "yetenek": true, "resim": "assets/5b39b6bd935e.png"}, {"satir": "French_03", "yerli": "LOUIS", "latin": "LOUIS", "boy": 172, "hiz": 1.09, "sut": 0.93, "yetenek": true, "resim": "assets/b72deb83e3a3.png"}, {"satir": "French_04", "yerli": "HENRI", "latin": "HENRI", "boy": 183, "hiz": 1, "sut": 1.08, "yetenek": true, "resim": "assets/ff48dddf5c4a.png"}, {"satir": "French_05", "yerli": "PHILIPPE", "latin": "PHILIPPE", "boy": 189, "hiz": 0.96, "sut": 1.1, "yetenek": true, "resim": "assets/7142a3643cd7.png"}, {"satir": "French_06", "yerli": "ANTOINE", "latin": "ANTOINE", "boy": 174, "hiz": 1.08, "sut": 0.97, "yetenek": true, "resim": "assets/9af37e225318.png"}], "poster": "assets/bf0619b23998.jpg", "puan": [3, 2, 5, 3, 2], "bayrak": "assets/8e720e684f5b.png", "hukumdar": "assets/fcfc0f05d1d6.png", "unvan": "King", "yetenek": {"satir": "DemirDiken", "en": "CALTROPS", "ad": "Caltrops", "aciklama": "Scatters 5 caltrops ahead that stay for 8 s. Opponents who step on them fall (no foul); a rolling ball slows to half speed.", "resim": "assets/67f608a96f67.png", "olcu": [["uses per half", "3"], ["per press", "1"], ["damage", "10"], ["knockdown", "1.2 s"], ["range", "150 cm"], ["area", "30 cm"], ["duration", "8 s"]]}, "kaleAd": "White stone pavilion gate", "kaleMesh": "SM_Kale_FRA", "kale": "assets/3a130edffa9f.png", "saha": {"harita": "FRA_field", "zemin": "French grass", "doku": "assets/85b500a0ef25.png", "dokuAd": "T_Zemin_Fransa", "ikon": "<svg viewBox=\"0 0 40 40\" width=\"40\" height=\"40\"><g stroke=\"#E8A400\" stroke-width=\"3\" stroke-linecap=\"round\"><line x1=\"20\" y1=\"3\" x2=\"20\" y2=\"9\" transform=\"rotate(0 20 20)\"/><line x1=\"20\" y1=\"3\" x2=\"20\" y2=\"9\" transform=\"rotate(45 20 20)\"/><line x1=\"20\" y1=\"3\" x2=\"20\" y2=\"9\" transform=\"rotate(90 20 20)\"/><line x1=\"20\" y1=\"3\" x2=\"20\" y2=\"9\" transform=\"rotate(135 20 20)\"/><line x1=\"20\" y1=\"3\" x2=\"20\" y2=\"9\" transform=\"rotate(180 20 20)\"/><line x1=\"20\" y1=\"3\" x2=\"20\" y2=\"9\" transform=\"rotate(225 20 20)\"/><line x1=\"20\" y1=\"3\" x2=\"20\" y2=\"9\" transform=\"rotate(270 20 20)\"/><line x1=\"20\" y1=\"3\" x2=\"20\" y2=\"9\" transform=\"rotate(315 20 20)\"/></g><circle cx=\"20\" cy=\"20\" r=\"8\" fill=\"#FFC400\" stroke=\"#E8A400\" stroke-width=\"2\"/></svg>", "acik": true, "hava": "Clear", "yagis": 1.0}, "kilicAd": "Sabre of Charlemagne", "kilic": "assets/eb4eb659ff74.png", "a": [0.0296, 0.1195, 0.6172], "b": [0.9473, 0.9473, 0.9301]}, {"id": 11, "row": "YENIçERILER", "name": "Janissaries", "country": "Ottomanistan", "logoName": "T_Logo_Yeniceri", "logo": "assets/15f29854fed2.png", "baslik": {"yerli": "YENİÇERİLER", "en": "JANISSARIES", "font": "Cambria", "kalin": 700, "olcek": 1.0, "cizgi": false}, "kadro": [{"satir": "YENICERI_1", "yerli": "KASIM AĞA", "latin": "KASIM AĞA", "boy": 180, "hiz": 1, "sut": 1, "yetenek": true, "resim": "assets/51761329ea7f.png"}, {"satir": "Hasan_Ellibir", "yerli": "HASAN ELLİBİR", "latin": "HASAN ELLİBİR", "boy": 180, "hiz": 1, "sut": 1, "yetenek": true, "resim": "assets/1e4b846afa39.png"}, {"satir": "Huseyin_Sekizinciorta", "yerli": "HÜSEYİN SEKİZİNCİORTA", "latin": "HÜSEYİN SEKİZİNCİORTA", "boy": 180, "hiz": 1, "sut": 1, "yetenek": true, "resim": "assets/32c9e5fbaf0b.png"}, {"satir": "Cafer_Otuziki", "yerli": "CAFER OTUZİKİ", "latin": "CAFER OTUZİKİ", "boy": 180, "hiz": 1, "sut": 1, "yetenek": true, "resim": "assets/dcfae98446ca.png"}, {"satir": "Ismail_Altmisyedi", "yerli": "İSMAİL ALTMIŞYEDİ", "latin": "İSMAİL ALTMIŞYEDİ", "boy": 180, "hiz": 1, "sut": 1, "yetenek": true, "resim": "assets/ca92551575c0.png"}, {"satir": "Musa_Yetmisbir", "yerli": "MUSA YETMİŞBİR", "latin": "MUSA YETMİŞBİR", "boy": 180, "hiz": 1, "sut": 1, "yetenek": true, "resim": "assets/71744e8dd361.png"}], "poster": "assets/a6995541182d.jpg", "puan": [3, 4, 3, 2, 3], "bayrak": "assets/3abb3cda4ae8.png", "hukumdar": "assets/4d14efe875b3.png", "unvan": "Sultan", "yetenek": {"satir": "Tufek_Yeniceri", "en": "Janissary musket", "ad": "Janissary musket", "aciklama": "A musket with area damage: when the bullet hits an opponent, everyone around him within 260 cm is knocked down too. A shot that hits nobody is wasted. Never hits teammates. 3 shots, then reloads.", "resim": "assets/ad7307f0a652.png", "olcu": [["area damage", "260 cm"], ["shots", "3"], ["then", "reloads"]]}, "kaleAd": "Gate of Felicity (Bâbüssaâde)", "kaleMesh": "SM_Kale", "kale": "assets/26ed3f616c84.png", "saha": {"harita": "HaliSaha", "zemin": "Grass", "doku": "assets/fe005c99b45d.png", "dokuAd": "maviyesilzemin", "ikon": "<svg viewBox=\"0 0 40 40\" width=\"40\" height=\"40\"><g stroke=\"#E8A400\" stroke-width=\"3\" stroke-linecap=\"round\"><line x1=\"20\" y1=\"3\" x2=\"20\" y2=\"9\" transform=\"rotate(0 20 20)\"/><line x1=\"20\" y1=\"3\" x2=\"20\" y2=\"9\" transform=\"rotate(45 20 20)\"/><line x1=\"20\" y1=\"3\" x2=\"20\" y2=\"9\" transform=\"rotate(90 20 20)\"/><line x1=\"20\" y1=\"3\" x2=\"20\" y2=\"9\" transform=\"rotate(135 20 20)\"/><line x1=\"20\" y1=\"3\" x2=\"20\" y2=\"9\" transform=\"rotate(180 20 20)\"/><line x1=\"20\" y1=\"3\" x2=\"20\" y2=\"9\" transform=\"rotate(225 20 20)\"/><line x1=\"20\" y1=\"3\" x2=\"20\" y2=\"9\" transform=\"rotate(270 20 20)\"/><line x1=\"20\" y1=\"3\" x2=\"20\" y2=\"9\" transform=\"rotate(315 20 20)\"/></g><circle cx=\"20\" cy=\"20\" r=\"8\" fill=\"#FFC400\" stroke=\"#E8A400\" stroke-width=\"2\"/></svg>", "acik": true, "hava": "Clear", "yagis": 1.0}, "kilicAd": "Yataghan", "kilic": "assets/29d381ce0c2d.png", "a": [0.4452, 0.0091, 0.0116], "b": [0.9473, 0.9473, 0.9301]}, {"id": 12, "row": "JAP_Samuraylar", "name": "Sons of the Rising Sun", "country": "Nipponistan", "logoName": "T_Logo_Samuray", "logo": "assets/30dee1542a7e.png", "baslik": {"yerli": "旭日の子ら", "en": "SONS OF THE RISING SUN", "font": "Yu Gothic", "kalin": 700, "olcek": 0.797, "cizgi": false}, "kadro": [{"satir": "JAP_Takeshi", "yerli": "武", "latin": "TAKESHI", "boy": 170, "hiz": 1.05, "sut": 1.08, "yetenek": true, "resim": "assets/3ca333cbcd91.png"}, {"satir": "JAP_Kenji", "yerli": "健二", "latin": "KENJI", "boy": 162, "hiz": 1.13, "sut": 0.98, "yetenek": true, "resim": "assets/fabe2d04565f.png"}, {"satir": "JAP_Masaru", "yerli": "勝", "latin": "MASARU", "boy": 175, "hiz": 1, "sut": 1.12, "yetenek": true, "resim": "assets/092e7d758045.png"}, {"satir": "JAP_Hiroshi", "yerli": "浩", "latin": "HIROSHI", "boy": 167, "hiz": 1.08, "sut": 1.04, "yetenek": true, "resim": "assets/f891ac889985.png"}, {"satir": "JAP_Jiro", "yerli": "次郎", "latin": "JIRO", "boy": 160, "hiz": 1.15, "sut": 0.96, "yetenek": true, "resim": "assets/2b8e2673ce76.png"}, {"satir": "JAP_Nobuo", "yerli": "信夫", "latin": "NOBUO", "boy": 173, "hiz": 1.02, "sut": 1.06, "yetenek": true, "resim": "assets/8c63f75aa51a.png"}], "poster": "assets/311597ac4f40.jpg", "puan": [5, 1, 5, 2, 2], "bayrak": "assets/fbcbbd976a83.png", "hukumdar": "assets/53e91c100fec.png", "unvan": "Shogun", "yetenek": {"satir": "Yildiz", "en": "STARS", "ad": "Ninja stars", "aciklama": "Throws 3 stars in a row with one press. Stuns but does not knock down.", "resim": "assets/e25c5db85881.png", "olcu": [["uses per half", "3"], ["per press", "3"], ["damage", "10"], ["knockdown", "none"], ["range", "1500 cm"], ["area", "22 cm"]]}, "kaleAd": "Torii", "kaleMesh": "SM_Kale_JAP", "kale": "assets/43dca6739ff4.png", "saha": {"harita": "JAP_field", "zemin": "Asian grass", "doku": "assets/8172261a7df2.png", "dokuAd": "T_Zemin_Asya", "ikon": "<svg viewBox=\"0 0 40 40\" width=\"40\" height=\"40\"><g stroke=\"#E8A400\" stroke-width=\"3\" stroke-linecap=\"round\"><line x1=\"20\" y1=\"3\" x2=\"20\" y2=\"9\" transform=\"rotate(0 20 20)\"/><line x1=\"20\" y1=\"3\" x2=\"20\" y2=\"9\" transform=\"rotate(45 20 20)\"/><line x1=\"20\" y1=\"3\" x2=\"20\" y2=\"9\" transform=\"rotate(90 20 20)\"/><line x1=\"20\" y1=\"3\" x2=\"20\" y2=\"9\" transform=\"rotate(135 20 20)\"/><line x1=\"20\" y1=\"3\" x2=\"20\" y2=\"9\" transform=\"rotate(180 20 20)\"/><line x1=\"20\" y1=\"3\" x2=\"20\" y2=\"9\" transform=\"rotate(225 20 20)\"/><line x1=\"20\" y1=\"3\" x2=\"20\" y2=\"9\" transform=\"rotate(270 20 20)\"/><line x1=\"20\" y1=\"3\" x2=\"20\" y2=\"9\" transform=\"rotate(315 20 20)\"/></g><circle cx=\"20\" cy=\"20\" r=\"8\" fill=\"#FFC400\" stroke=\"#E8A400\" stroke-width=\"2\"/></svg>", "acik": true, "hava": "Clear", "yagis": 1.0}, "kilicAd": "Katana", "kilic": "assets/c49d716f69f2.png", "a": [1, 1, 1], "b": [0.7991, 0.0296, 0.0497]}, {"id": 13, "row": "RUS_Streltsiler", "name": "Boyars", "country": "Russkistan", "logoName": "T_Logo_Streltsi", "logo": "assets/48d33a14a496.png", "baslik": {"yerli": "БОЯРЕ", "en": "BOYARS", "font": "Palatino Linotype", "kalin": 700, "olcek": 0.961, "cizgi": false}, "kadro": [{"satir": "RUS_Ivan", "yerli": "ИВАН", "latin": "IVAN", "boy": 184, "hiz": 0.94, "sut": 1.12, "yetenek": true, "resim": "assets/f9ca7b2334ac.png"}, {"satir": "RUS_Dmitri", "yerli": "ДМИТРИЙ", "latin": "DMITRI", "boy": 180, "hiz": 0.98, "sut": 1.04, "yetenek": true, "resim": "assets/d6db0091043e.png"}, {"satir": "RUS_Taras", "yerli": "ТАРАС", "latin": "TARAS", "boy": 176, "hiz": 1.02, "sut": 1, "yetenek": true, "resim": "assets/8b74f8bcf2b1.png"}, {"satir": "RUS_Boris", "yerli": "БОРИС", "latin": "BORIS", "boy": 190, "hiz": 0.88, "sut": 1.16, "yetenek": true, "resim": "assets/a5be21a555dc.png"}, {"satir": "RUS_Fyodor", "yerli": "ФЁДОР", "latin": "FYODOR", "boy": 182, "hiz": 0.96, "sut": 1.06, "yetenek": true, "resim": "assets/b08d4c0e67d8.png"}, {"satir": "RUS_Ostap", "yerli": "ОСТАП", "latin": "OSTAP", "boy": 178, "hiz": 1, "sut": 1.02, "yetenek": true, "resim": "assets/a5781a739665.png"}], "poster": "assets/b3b5c93ba11d.jpg", "puan": [1, 4, 2, 3, 5], "bayrak": "assets/e57114a43db1.png", "hukumdar": "assets/eaf8f7df7fcf.png", "unvan": "Tsar", "yetenek": {"satir": "Kirbac", "en": "WHIP", "ad": "Cossack whip", "aciklama": "Pulls an opponent in with the whip and knocks them down.", "resim": "assets/3e5c1f1bfc7a.png", "olcu": [["uses per half", "3"], ["per press", "1"], ["damage", "10"], ["knockdown", "1.2 s"], ["range", "420 cm"], ["area", "45 cm"]]}, "kaleAd": "Russian castle gate", "kaleMesh": "SM_Kale_RUS", "kale": "assets/f1c0e8270453.png", "saha": {"harita": "RUS_field", "zemin": "Snowy grass", "doku": "assets/ba97282e95c3.png", "dokuAd": "T_Zemin_Kar", "ikon": "<svg viewBox=\"0 0 40 40\" width=\"40\" height=\"40\"><g stroke=\"#4FA3E0\" stroke-width=\"3\" stroke-linecap=\"round\"><line x1=\"20\" y1=\"4\" x2=\"20\" y2=\"36\" transform=\"rotate(0 20 20)\"/><polyline points=\"15,8 20,12 25,8\" fill=\"none\" transform=\"rotate(0 20 20)\"/><polyline points=\"15,32 20,28 25,32\" fill=\"none\" transform=\"rotate(0 20 20)\"/><line x1=\"20\" y1=\"4\" x2=\"20\" y2=\"36\" transform=\"rotate(60 20 20)\"/><polyline points=\"15,8 20,12 25,8\" fill=\"none\" transform=\"rotate(60 20 20)\"/><polyline points=\"15,32 20,28 25,32\" fill=\"none\" transform=\"rotate(60 20 20)\"/><line x1=\"20\" y1=\"4\" x2=\"20\" y2=\"36\" transform=\"rotate(120 20 20)\"/><polyline points=\"15,8 20,12 25,8\" fill=\"none\" transform=\"rotate(120 20 20)\"/><polyline points=\"15,32 20,28 25,32\" fill=\"none\" transform=\"rotate(120 20 20)\"/></g></svg>", "acik": false, "hava": "Snow", "yagis": 1.0}, "kilicAd": "Shashka", "kilic": "assets/8832f8996dd3.png", "a": [0.6038, 0.2705, 0.0395], "b": [0.1441, 0.0284, 0.0284]}, {"id": 14, "row": "MIS_Firavunlar", "name": "Sons of Horus", "country": "Egyptistan", "logoName": "T_Logo_Firavun", "logo": "assets/ee3a3ff540ec.png", "baslik": {"yerli": "𓅃𓅭𓏥", "en": "SONS OF HORUS", "font": "Segoe UI Historic", "kalin": 400, "olcek": 0.921, "cizgi": true}, "kadro": [{"satir": "MIS_Ramses", "yerli": "𓂋𓅓𓋴𓋴", "latin": "RAMSES", "boy": 178, "hiz": 0.99, "sut": 1.1, "yetenek": true, "resim": "assets/606cc9afa578.png"}, {"satir": "MIS_Seti", "yerli": "𓋴𓏏𓇋", "latin": "SETI", "boy": 170, "hiz": 1.07, "sut": 1.08, "yetenek": true, "resim": "assets/6a4844a5402a.png"}, {"satir": "MIS_Imhotep", "yerli": "𓇋𓅓𓉔𓏏𓊪", "latin": "IMHOTEP", "boy": 174, "hiz": 1.03, "sut": 0.98, "yetenek": true, "resim": "assets/f68a83eafb59.png"}, {"satir": "MIS_Khufu", "yerli": "𓐍𓅱𓆑𓅱", "latin": "KHUFU", "boy": 180, "hiz": 0.97, "sut": 1.12, "yetenek": true, "resim": "assets/342fc7e4e289.png"}, {"satir": "MIS_Menes", "yerli": "𓅓𓈖𓋴", "latin": "MENES", "boy": 176, "hiz": 1.01, "sut": 1.04, "yetenek": true, "resim": "assets/158af3906cc2.png"}, {"satir": "MIS_Ahmose", "yerli": "𓄿𓉔𓅓𓋴", "latin": "AHMOSE", "boy": 168, "hiz": 1.09, "sut": 1, "yetenek": true, "resim": "assets/f5b958ab1647.png"}], "poster": "assets/875810c30e1f.jpg", "puan": [4, 2, 3, 5, 1], "bayrak": "assets/0685d409f513.png", "hukumdar": "assets/0e682b545e4c.png", "unvan": "Pharaoh", "yetenek": {"satir": "KumBulutu", "en": "COBRA", "ad": "Sand cloud", "aciklama": "A 3-second sand cloud: opponents cannot see the user, teammates can. No damage.", "resim": "assets/7336d8d60e2e.png", "olcu": [["uses per half", "3"], ["per press", "1"], ["damage", "0"], ["knockdown", "none"], ["range", "1500 cm"], ["area", "30 cm"], ["duration", "3 s"]]}, "kaleAd": "Temple pylon", "kaleMesh": "SM_Kale_MIS", "kale": "assets/a4b2580d7ca8.png", "saha": {"harita": "MIS_field", "zemin": "Desert sand", "doku": "assets/c6ceb5cc42b6.png", "dokuAd": "T_Zemin_Col", "ikon": "<svg viewBox=\"0 0 40 40\" width=\"40\" height=\"40\"><g stroke=\"#E8A400\" stroke-width=\"3\" stroke-linecap=\"round\"><line x1=\"20\" y1=\"3\" x2=\"20\" y2=\"9\" transform=\"rotate(0 20 20)\"/><line x1=\"20\" y1=\"3\" x2=\"20\" y2=\"9\" transform=\"rotate(45 20 20)\"/><line x1=\"20\" y1=\"3\" x2=\"20\" y2=\"9\" transform=\"rotate(90 20 20)\"/><line x1=\"20\" y1=\"3\" x2=\"20\" y2=\"9\" transform=\"rotate(135 20 20)\"/><line x1=\"20\" y1=\"3\" x2=\"20\" y2=\"9\" transform=\"rotate(180 20 20)\"/><line x1=\"20\" y1=\"3\" x2=\"20\" y2=\"9\" transform=\"rotate(225 20 20)\"/><line x1=\"20\" y1=\"3\" x2=\"20\" y2=\"9\" transform=\"rotate(270 20 20)\"/><line x1=\"20\" y1=\"3\" x2=\"20\" y2=\"9\" transform=\"rotate(315 20 20)\"/></g><circle cx=\"20\" cy=\"20\" r=\"8\" fill=\"#FFC400\" stroke=\"#E8A400\" stroke-width=\"2\"/></svg>", "acik": true, "hava": "Clear", "yagis": 1.0}, "kilicAd": "Khopesh", "kilic": "assets/2813c6fbb04d.png", "a": [1, 0.5776, 0], "b": [0.2051, 0.1559, 0.0252]}, {"id": 15, "row": "NOR_Vikingler", "name": "Warriors of Valhalla", "country": "Vikingistan", "logoName": "T_Logo_Viking", "logo": "assets/8580ced8eb94.png", "baslik": {"yerli": "VALHALLS KRIGERE", "en": "WARRIORS OF VALHALLA", "font": "Cambria", "kalin": 700, "olcek": 1.0, "cizgi": false}, "kadro": [{"satir": "NOR_Ragnar", "yerli": "RAGNAR", "latin": "RAGNAR", "boy": 186, "hiz": 0.89, "sut": 1.14, "yetenek": true, "resim": "assets/e14670c8e61f.png"}, {"satir": "NOR_Bjorn", "yerli": "BJØRN", "latin": "BJØRN", "boy": 192, "hiz": 0.83, "sut": 1.18, "yetenek": true, "resim": "assets/c2c704999df5.png"}, {"satir": "NOR_Harald", "yerli": "HARALD", "latin": "HARALD", "boy": 182, "hiz": 0.93, "sut": 1.08, "yetenek": true, "resim": "assets/4e9ec2510388.png"}, {"satir": "NOR_Leif", "yerli": "LEIF", "latin": "LEIF", "boy": 178, "hiz": 0.97, "sut": 1.02, "yetenek": true, "resim": "assets/96cd6e53ec8c.png"}, {"satir": "NOR_Erik", "yerli": "ERIK", "latin": "ERIK", "boy": 184, "hiz": 0.91, "sut": 1.06, "yetenek": true, "resim": "assets/2a606448576f.png"}, {"satir": "NOR_Olaf", "yerli": "OLAF", "latin": "OLAF", "boy": 188, "hiz": 0.87, "sut": 1.1, "yetenek": true, "resim": "assets/c474f4031a75.png"}], "poster": "assets/8efd085a6434.jpg", "puan": [5, 2, 2, 4, 2], "bayrak": "assets/3663d1de3d4d.png", "hukumdar": "assets/1ebf6c6cf6bb.png", "unvan": "King", "yetenek": {"satir": "Balta", "en": "AXE", "ad": "Throwing axe", "aciklama": "An axe thrown in a straight line. Knocks down the opponent it hits.", "resim": "assets/83d2c6d4036a.png", "olcu": [["uses per half", "3"], ["per press", "1"], ["damage", "25"], ["knockdown", "1.4 s"], ["range", "1600 cm"], ["area", "30 cm"]]}, "kaleAd": "Stave gate with dragon heads", "kaleMesh": "SM_Kale_NOR", "kale": "assets/f0f7eaa9c7ef.png", "saha": {"harita": "NOR_field", "zemin": "Snowy grass", "doku": "assets/ba97282e95c3.png", "dokuAd": "T_Zemin_Kar", "ikon": "<svg viewBox=\"0 0 40 40\" width=\"40\" height=\"40\"><g stroke=\"#4FA3E0\" stroke-width=\"3\" stroke-linecap=\"round\"><line x1=\"20\" y1=\"4\" x2=\"20\" y2=\"36\" transform=\"rotate(0 20 20)\"/><polyline points=\"15,8 20,12 25,8\" fill=\"none\" transform=\"rotate(0 20 20)\"/><polyline points=\"15,32 20,28 25,32\" fill=\"none\" transform=\"rotate(0 20 20)\"/><line x1=\"20\" y1=\"4\" x2=\"20\" y2=\"36\" transform=\"rotate(60 20 20)\"/><polyline points=\"15,8 20,12 25,8\" fill=\"none\" transform=\"rotate(60 20 20)\"/><polyline points=\"15,32 20,28 25,32\" fill=\"none\" transform=\"rotate(60 20 20)\"/><line x1=\"20\" y1=\"4\" x2=\"20\" y2=\"36\" transform=\"rotate(120 20 20)\"/><polyline points=\"15,8 20,12 25,8\" fill=\"none\" transform=\"rotate(120 20 20)\"/><polyline points=\"15,32 20,28 25,32\" fill=\"none\" transform=\"rotate(120 20 20)\"/></g></svg>", "acik": false, "hava": "Snow", "yagis": 1.0}, "kilicAd": "Hanger", "kilic": "assets/74d8a2b4b3f1.png", "a": [0, 0.063, 0.2961], "b": [0.107, 0, 0]}, {"id": 16, "row": "KOR_Joseon", "name": "Guardians of the Morning Calm", "country": "Joseonistan", "logoName": "T_Logo_Joseon", "logo": "assets/1cf61493a7e3.png", "baslik": {"yerli": "고요한 아침의 수호자들", "en": "GUARDIANS OF THE MORNING CALM", "font": "Malgun Gothic", "kalin": 700, "olcek": 0.718, "cizgi": false}, "kadro": [{"satir": "KOR_Jisung", "yerli": "지성", "latin": "JISUNG", "boy": 176, "hiz": 0.99, "sut": 1.1, "yetenek": true, "resim": "assets/778831a6e95b.png"}, {"satir": "KOR_Seojun", "yerli": "서준", "latin": "SEOJUN", "boy": 168, "hiz": 1.07, "sut": 1.08, "yetenek": true, "resim": "assets/d540e479b7c4.png"}, {"satir": "KOR_Minjun", "yerli": "민준", "latin": "MINJUN", "boy": 172, "hiz": 1.03, "sut": 1.06, "yetenek": true, "resim": "assets/9e7c11bb490c.png"}, {"satir": "KOR_Hyun", "yerli": "현", "latin": "HYUN", "boy": 170, "hiz": 1.05, "sut": 1, "yetenek": true, "resim": "assets/b21bff892a3a.png"}, {"satir": "KOR_Taeyang", "yerli": "태양", "latin": "TAEYANG", "boy": 174, "hiz": 1.01, "sut": 1.02, "yetenek": true, "resim": "assets/a802f4e49e5c.png"}, {"satir": "KOR_Daeho", "yerli": "대호", "latin": "DAEHO", "boy": 178, "hiz": 0.97, "sut": 1.04, "yetenek": true, "resim": "assets/83a78c96eed9.png"}], "poster": "assets/bdff10409fef.jpg", "puan": [5, 2, 2, 4, 2], "bayrak": "assets/60eab6c15392.png", "hukumdar": "assets/c5c8374d010a.png", "unvan": "King", "yetenek": {"satir": "Hwacha", "en": "ARROW RAIN", "ad": "Hwacha arrow rain", "aciklama": "Rains arrows on a target area. Everyone inside is knocked down.", "resim": "assets/6bccc7a540d1.png", "olcu": [["uses per half", "3"], ["per press", "1"], ["damage", "20"], ["knockdown", "1.2 s"], ["range", "900 cm"], ["area", "260 cm"]]}, "kaleAd": "Hongsalmun (red arrow gate)", "kaleMesh": "SM_Kale_KOR", "kale": "assets/104cb7ea19db.png", "saha": {"harita": "KOR_field", "zemin": "Asian grass", "doku": "assets/8172261a7df2.png", "dokuAd": "T_Zemin_Asya", "ikon": "<svg viewBox=\"0 0 40 40\" width=\"40\" height=\"40\"><g stroke=\"#E8A400\" stroke-width=\"3\" stroke-linecap=\"round\"><line x1=\"20\" y1=\"3\" x2=\"20\" y2=\"9\" transform=\"rotate(0 20 20)\"/><line x1=\"20\" y1=\"3\" x2=\"20\" y2=\"9\" transform=\"rotate(45 20 20)\"/><line x1=\"20\" y1=\"3\" x2=\"20\" y2=\"9\" transform=\"rotate(90 20 20)\"/><line x1=\"20\" y1=\"3\" x2=\"20\" y2=\"9\" transform=\"rotate(135 20 20)\"/><line x1=\"20\" y1=\"3\" x2=\"20\" y2=\"9\" transform=\"rotate(180 20 20)\"/><line x1=\"20\" y1=\"3\" x2=\"20\" y2=\"9\" transform=\"rotate(225 20 20)\"/><line x1=\"20\" y1=\"3\" x2=\"20\" y2=\"9\" transform=\"rotate(270 20 20)\"/><line x1=\"20\" y1=\"3\" x2=\"20\" y2=\"9\" transform=\"rotate(315 20 20)\"/></g><circle cx=\"20\" cy=\"20\" r=\"8\" fill=\"#FFC400\" stroke=\"#E8A400\" stroke-width=\"2\"/></svg>", "acik": true, "hava": "Clear", "yagis": 1.0}, "kilicAd": "Hwando", "kilic": "assets/f0a13540df9b.png", "a": [0, 0, 0], "b": [0, 0.0685, 0.4508]}, {"id": 17, "row": "CIN_Ejder", "name": "Sons of the Celestial Dragon", "country": "Qinistan", "logoName": "T_Logo_Ejder", "logo": "assets/b834e7a93bd8.png", "baslik": {"yerli": "天龍之子", "en": "SONS OF THE CELESTIAL DRAGON", "font": "Microsoft YaHei", "kalin": 700, "olcek": 0.742, "cizgi": false}, "kadro": [{"satir": "CIN_Long", "yerli": "龍", "latin": "LONG", "boy": 180, "hiz": 0.95, "sut": 1.14, "yetenek": true, "resim": "assets/00610a826887.png"}, {"satir": "CIN_Jin", "yerli": "金", "latin": "JIN", "boy": 170, "hiz": 1.05, "sut": 1.02, "yetenek": true, "resim": "assets/423c73d0d58f.png"}, {"satir": "CIN_Wei", "yerli": "偉", "latin": "WEI", "boy": 174, "hiz": 1.01, "sut": 1.08, "yetenek": true, "resim": "assets/30f2d19ea473.png"}, {"satir": "CIN_Hu", "yerli": "虎", "latin": "HU", "boy": 168, "hiz": 1.07, "sut": 1.04, "yetenek": true, "resim": "assets/5bbd2073c16b.png"}, {"satir": "CIN_Chen", "yerli": "陳", "latin": "CHEN", "boy": 172, "hiz": 1.03, "sut": 1, "yetenek": true, "resim": "assets/b3151c1f903d.png"}, {"satir": "CIN_Bao", "yerli": "寶", "latin": "BAO", "boy": 178, "hiz": 0.97, "sut": 1.08, "yetenek": true, "resim": "assets/5939547b79f5.png"}], "poster": "assets/9b9d9fdfe725.jpg", "puan": [5, 2, 2, 4, 2], "bayrak": "assets/831c3c44e654.png", "hukumdar": "assets/8fc2d2c33f78.png", "unvan": "Emperor", "yetenek": {"satir": "HavaiFisek", "en": "FIREWORK", "ad": "Firework rocket", "aciklama": "Homes in on the nearest opponent like a rocket and explodes over a wide area on impact. Deals damage but does not knock down.", "resim": "assets/79205e2f7417.png", "olcu": [["uses per half", "3"], ["per press", "1"], ["damage", "20"], ["knockdown", "none"], ["range", "800 cm"], ["area", "330 cm"]]}, "kaleAd": "Pailou", "kaleMesh": "SM_Kale_CIN", "kale": "assets/d8a72101e86e.png", "saha": {"harita": "CIN_field", "zemin": "Asian grass", "doku": "assets/8172261a7df2.png", "dokuAd": "T_Zemin_Asya", "ikon": "<svg viewBox=\"0 0 40 40\" width=\"40\" height=\"40\"><g stroke=\"#E8A400\" stroke-width=\"3\" stroke-linecap=\"round\"><line x1=\"20\" y1=\"3\" x2=\"20\" y2=\"9\" transform=\"rotate(0 20 20)\"/><line x1=\"20\" y1=\"3\" x2=\"20\" y2=\"9\" transform=\"rotate(45 20 20)\"/><line x1=\"20\" y1=\"3\" x2=\"20\" y2=\"9\" transform=\"rotate(90 20 20)\"/><line x1=\"20\" y1=\"3\" x2=\"20\" y2=\"9\" transform=\"rotate(135 20 20)\"/><line x1=\"20\" y1=\"3\" x2=\"20\" y2=\"9\" transform=\"rotate(180 20 20)\"/><line x1=\"20\" y1=\"3\" x2=\"20\" y2=\"9\" transform=\"rotate(225 20 20)\"/><line x1=\"20\" y1=\"3\" x2=\"20\" y2=\"9\" transform=\"rotate(270 20 20)\"/><line x1=\"20\" y1=\"3\" x2=\"20\" y2=\"9\" transform=\"rotate(315 20 20)\"/></g><circle cx=\"20\" cy=\"20\" r=\"8\" fill=\"#FFC400\" stroke=\"#E8A400\" stroke-width=\"2\"/></svg>", "acik": true, "hava": "Clear", "yagis": 1.0}, "kilicAd": "Niuweidao Oxtail Sabre", "kilic": "assets/ccca00a7f291.png", "a": [0.8469, 0.6172, 0.0999], "b": [0.6654, 0.0075, 0.0075]}, {"id": 18, "row": "HOL_Tuccarlar", "name": "Lords of the Seven Seas", "country": "Hollandistan", "logoName": "T_Logo_Hollanda", "logo": "assets/fb91c3a59e7f.png", "baslik": {"yerli": "HEREN VAN DE ZEVEN ZEEËN", "en": "LORDS OF THE SEVEN SEAS", "font": "Cambria", "kalin": 700, "olcek": 1.0, "cizgi": false}, "kadro": [{"satir": "HOL_Willem", "yerli": "WILLEM", "latin": "WILLEM", "boy": 184, "hiz": 0.91, "sut": 1.1, "yetenek": true, "resim": "assets/d6d144c0cd05.png"}, {"satir": "HOL_Jan", "yerli": "JAN", "latin": "JAN", "boy": 178, "hiz": 0.97, "sut": 1.04, "yetenek": true, "resim": "assets/08da60a67ce1.png"}, {"satir": "HOL_Kees", "yerli": "KEES", "latin": "KEES", "boy": 176, "hiz": 0.99, "sut": 1, "yetenek": true, "resim": "assets/f2025c6616be.png"}, {"satir": "HOL_Pieter", "yerli": "PIETER", "latin": "PIETER", "boy": 180, "hiz": 0.95, "sut": 1.06, "yetenek": true, "resim": "assets/0c06f2b0c258.png"}, {"satir": "HOL_Maurits", "yerli": "MAURITS", "latin": "MAURITS", "boy": 182, "hiz": 0.93, "sut": 1.08, "yetenek": true, "resim": "assets/be78756cb9da.png"}, {"satir": "HOL_Dirk", "yerli": "DIRK", "latin": "DIRK", "boy": 188, "hiz": 0.87, "sut": 1.12, "yetenek": true, "resim": "assets/b6ec766e5f96.png"}], "poster": "assets/402edb4f1069.jpg", "puan": [5, 2, 2, 4, 2], "bayrak": "assets/605cf78a9e93.png", "hukumdar": "assets/6f7d61a13354.png", "unvan": "Stadtholder", "yetenek": {"satir": "Mercek", "en": "LENS", "ad": "Burning lens (sun ray)", "aciklama": "Focuses a ray of sunlight through a lens. Any opponent the ray touches is knocked down.", "resim": "assets/0a1aaa63f76f.png", "olcu": [["uses per half", "3"], ["per press", "1"], ["damage", "15"], ["knockdown", "1.4 s"], ["range", "900 cm"], ["area", "35 cm"]]}, "kaleAd": "Waag (weigh house)", "kaleMesh": "SM_Kale_HOL", "kale": "assets/6c8d200e2b0d.png", "saha": {"harita": "HOL_field", "zemin": "Muddy grass", "doku": "assets/fe005c99b45d.png", "dokuAd": "maviyesilzemin", "ikon": "<svg viewBox=\"0 0 40 40\" width=\"40\" height=\"40\"><path d=\"M10 24a7 7 0 0 1 1-14 9 9 0 0 1 17 2 6 6 0 0 1 1 12z\" fill=\"#8A97A6\"/><g stroke=\"#2F7FD8\" stroke-width=\"2.5\" stroke-linecap=\"round\"><line x1=\"13\" y1=\"28\" x2=\"11\" y2=\"34\"/><line x1=\"20\" y1=\"28\" x2=\"18\" y2=\"34\"/><line x1=\"27\" y1=\"28\" x2=\"25\" y2=\"34\"/></g></svg>", "acik": false, "hava": "Rain", "yagis": 1.0}, "kilicAd": "Naval Cutlass", "kilic": "assets/42f91d21c74b.png", "a": [1, 0.3005, 0], "b": [0.0999, 0.0999, 0.0999]}, {"id": 19, "row": "IRN_Pehlivanlar", "name": "Servants of the Eternal Fire", "country": "Shahistan", "logoName": "T_Logo_Iran", "logo": "assets/49a291272f69.png", "baslik": {"yerli": "خادمان آتش جاودان", "en": "SERVANTS OF THE ETERNAL FIRE", "font": "Tahoma", "kalin": 700, "olcek": 0.882, "cizgi": false}, "kadro": [{"satir": "IRN_Abbas", "yerli": "عباس", "latin": "ABBAS", "boy": 176, "hiz": 0.99, "sut": 1.08, "yetenek": true, "resim": "assets/5173b1edf227.png"}, {"satir": "IRN_Rustam", "yerli": "رستم", "latin": "RUSTAM", "boy": 186, "hiz": 0.89, "sut": 1.16, "yetenek": true, "resim": "assets/51929dbe15a1.png"}, {"satir": "IRN_Darius", "yerli": "داریوش", "latin": "DARIUS", "boy": 178, "hiz": 0.97, "sut": 1.06, "yetenek": true, "resim": "assets/7230b12612be.png"}, {"satir": "IRN_Cyrus", "yerli": "کوروش", "latin": "CYRUS", "boy": 172, "hiz": 1.03, "sut": 1.02, "yetenek": true, "resim": "assets/7c5aac35999d.png"}, {"satir": "IRN_Shapur", "yerli": "شاپور", "latin": "SHAPUR", "boy": 182, "hiz": 0.93, "sut": 1.1, "yetenek": true, "resim": "assets/4a4bd7739b22.png"}, {"satir": "IRN_Kaveh", "yerli": "کاوه", "latin": "KAVEH", "boy": 180, "hiz": 0.95, "sut": 1.08, "yetenek": true, "resim": "assets/d25a8eccc7e7.png"}], "poster": "assets/c0fd06b9644f.jpg", "puan": [5, 2, 2, 4, 2], "bayrak": "assets/6b30ef2a67cb.png", "hukumdar": "assets/1a7f3ed84e74.png", "unvan": "Shah", "yetenek": {"satir": "Gurz", "en": "MACE", "ad": "Freezing mace", "aciklama": "Strikes the ground and freezes opponents within 220 cm for 1.2 s. The ball is left loose where it is. No knockdown, no foul.", "resim": "assets/da7c521d93ac.png", "olcu": [["uses per half", "3"], ["per press", "1"], ["damage", "0"], ["knockdown", "none"], ["range", "320 cm"], ["area", "220 cm"]]}, "kaleAd": "Pishtaq (Persian portal)", "kaleMesh": "SM_Kale_IRN", "kale": "assets/8d8b6ed20ff4.png", "saha": {"harita": "IRN_field", "zemin": "Desert sand", "doku": "assets/c6ceb5cc42b6.png", "dokuAd": "T_Zemin_Col", "ikon": "<svg viewBox=\"0 0 40 40\" width=\"40\" height=\"40\"><g stroke=\"#E8A400\" stroke-width=\"3\" stroke-linecap=\"round\"><line x1=\"20\" y1=\"3\" x2=\"20\" y2=\"9\" transform=\"rotate(0 20 20)\"/><line x1=\"20\" y1=\"3\" x2=\"20\" y2=\"9\" transform=\"rotate(45 20 20)\"/><line x1=\"20\" y1=\"3\" x2=\"20\" y2=\"9\" transform=\"rotate(90 20 20)\"/><line x1=\"20\" y1=\"3\" x2=\"20\" y2=\"9\" transform=\"rotate(135 20 20)\"/><line x1=\"20\" y1=\"3\" x2=\"20\" y2=\"9\" transform=\"rotate(180 20 20)\"/><line x1=\"20\" y1=\"3\" x2=\"20\" y2=\"9\" transform=\"rotate(225 20 20)\"/><line x1=\"20\" y1=\"3\" x2=\"20\" y2=\"9\" transform=\"rotate(270 20 20)\"/><line x1=\"20\" y1=\"3\" x2=\"20\" y2=\"9\" transform=\"rotate(315 20 20)\"/></g><circle cx=\"20\" cy=\"20\" r=\"8\" fill=\"#FFC400\" stroke=\"#E8A400\" stroke-width=\"2\"/></svg>", "acik": true, "hava": "Clear", "yagis": 1.0}, "kilicAd": "Shamshir", "kilic": "assets/52103dd09f6d.png", "a": [0.006, 0.147, 0], "b": [0.521, 0.7913, 0]}, {"id": 20, "row": "BIZ_Bizans", "name": "Rhomaioi", "country": "Byzantistan", "logoName": "T_Logo_Bizans", "logo": "assets/cd86a6c8391a.png", "baslik": {"yerli": "ΡΩΜΑΙΟΙ", "en": "RHOMAIOI", "font": "Cambria", "kalin": 700, "olcek": 1.0, "cizgi": false}, "kadro": [{"satir": "BIZ_Basil", "yerli": "ΒΑΣΙΛΕΙΟΣ", "latin": "VASILEIOS", "boy": 178, "hiz": 0.97, "sut": 1.08, "yetenek": true, "resim": "assets/1813122054c3.png"}, {"satir": "BIZ_Leo", "yerli": "ΛΕΩΝ", "latin": "LEON", "boy": 186, "hiz": 0.89, "sut": 1.16, "yetenek": true, "resim": "assets/0fc07ebd3ec3.png"}, {"satir": "BIZ_Nikephoros", "yerli": "ΝΙΚΗΦΟΡΟΣ", "latin": "NIKEPHOROS", "boy": 182, "hiz": 0.93, "sut": 1.1, "yetenek": true, "resim": "assets/f9c66891882f.png"}, {"satir": "BIZ_Theodore", "yerli": "ΘΕΟΔΩΡΟΣ", "latin": "THEODOROS", "boy": 172, "hiz": 1.03, "sut": 1.02, "yetenek": true, "resim": "assets/41e34ec2ad3e.png"}, {"satir": "BIZ_Manuel", "yerli": "ΜΑΝΟΥΗΛ", "latin": "MANOUIL", "boy": 176, "hiz": 0.99, "sut": 1.06, "yetenek": true, "resim": "assets/38e8ac93c9d0.png"}, {"satir": "BIZ_Alexios", "yerli": "ΑΛΕΞΙΟΣ", "latin": "ALEXIOS", "boy": 168, "hiz": 1.07, "sut": 1, "yetenek": true, "resim": "assets/1223ffc8bd96.png"}], "poster": "assets/154fa61aab59.jpg", "puan": [2, 4, 2, 3, 4], "bayrak": "assets/dea9bd524d56.png", "hukumdar": "assets/69fa627e00ea.png", "unvan": "Emperor", "yetenek": {"satir": "Grejuva", "en": "GREEK FIRE", "ad": "Greek fire", "aciklama": "Throws a fire pot. Knocks down everyone in the blast and leaves fire burning on the ground for 2.5 s.", "resim": "assets/85d50af55e68.png", "olcu": [["uses per half", "3"], ["per press", "1"], ["damage", "25"], ["knockdown", "1.6 s"], ["range", "1400 cm"], ["area", "170 cm"]]}, "kaleAd": "Golden Gate with Hagia Sophia domes", "kaleMesh": "SM_Kale_BIZ", "kale": "assets/55b5e424e81e.png", "saha": {"harita": "BIZ_field", "zemin": "Grass", "doku": "assets/fe005c99b45d.png", "dokuAd": "maviyesilzemin", "ikon": "<svg viewBox=\"0 0 40 40\" width=\"40\" height=\"40\"><g stroke=\"#E8A400\" stroke-width=\"3\" stroke-linecap=\"round\"><line x1=\"20\" y1=\"3\" x2=\"20\" y2=\"9\" transform=\"rotate(0 20 20)\"/><line x1=\"20\" y1=\"3\" x2=\"20\" y2=\"9\" transform=\"rotate(45 20 20)\"/><line x1=\"20\" y1=\"3\" x2=\"20\" y2=\"9\" transform=\"rotate(90 20 20)\"/><line x1=\"20\" y1=\"3\" x2=\"20\" y2=\"9\" transform=\"rotate(135 20 20)\"/><line x1=\"20\" y1=\"3\" x2=\"20\" y2=\"9\" transform=\"rotate(180 20 20)\"/><line x1=\"20\" y1=\"3\" x2=\"20\" y2=\"9\" transform=\"rotate(225 20 20)\"/><line x1=\"20\" y1=\"3\" x2=\"20\" y2=\"9\" transform=\"rotate(270 20 20)\"/><line x1=\"20\" y1=\"3\" x2=\"20\" y2=\"9\" transform=\"rotate(315 20 20)\"/></g><circle cx=\"20\" cy=\"20\" r=\"8\" fill=\"#FFC400\" stroke=\"#E8A400\" stroke-width=\"2\"/></svg>", "acik": true, "hava": "Clear", "yagis": 1.0}, "kilicAd": "Gladius", "kilic": "assets/3225c8535c17.png", "a": [0.402, 0.0802, 0.4508], "b": [1, 0.5776, 0]}];
+const ANAHTAR = "ottocup_takim_renkleri_v1";
+const KONTUR = "#0C0A08";
+
+// DT_Teams renkleri dogrusal (linear); ekranda sRGB gosterilir.
+const toS = x => x <= 0.0031308 ? 12.92 * x : 1.055 * Math.pow(x, 1 / 2.4) - 0.055;
+const toL = x => x <= 0.04045 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4);
+const hexOf = lin => "#" + lin.map(v => Math.round(Math.min(1, Math.max(0, toS(v))) * 255).toString(16).padStart(2, "0")).join("").toUpperCase();
+const linOf = hex => [1, 3, 5].map(i => +toL(parseInt(hex.substr(i, 2), 16) / 255).toFixed(4));
+const okunur = hex => { const [r, g, b] = [1, 3, 5].map(i => parseInt(hex.substr(i, 2), 16)); return (0.299 * r + 0.587 * g + 0.114 * b) > 150 ? "#1b140e" : "#ffffff"; };
+
+// Tools/takim_ekrani/yazilar.py dolgu(): yazinin ic rengi takim renklerinden (en canli renk fon, oteki yazi; o da soluksa canlinin koyusu)
+function canli(c) { const mx = Math.max(...c), mn = Math.min(...c); const s = mx ? (mx - mn) / mx : 0; return s * mx; }
+function dolgu(aHex, bHex) {
+  const a = linOf(aHex), b = linOf(bHex);
+  const [ana, oteki] = canli(a) >= canli(b) ? [a, b] : [b, a];
+  const [c, parlaklik] = canli(oteki) > .15 ? [oteki, .60] : [ana, .22];
+  const m = Math.max(Math.max(...c), .05);
+  return "#" + c.map(x => Math.round(255 * Math.pow(x / m * parlaklik, 1 / 2.2)).toString(16).padStart(2, "0")).join("").toUpperCase();
+}
+
+const durum = {};
+for (const t of TAKIMLAR) durum[t.id] = { a: hexOf(t.a), b: hexOf(t.b) };
+
+function ciz(t, kart) {
+  const d = durum[t.id];
+  const serit = kart.querySelector(".serit");
+  serit.style.background = d.a;
+  serit.querySelector(".ikinci").style.background = d.b;
+  serit.querySelector(".ad").style.color = okunur(d.a);
+  // oyundaki yazilarla ayni kural (2026-12-20 aksam): ic = ana renk, dis cizgi = ikinci renk
+  kart.querySelectorAll(".baslik text, text.oyuncu-ad").forEach(x => { x.setAttribute("fill", d.a); x.setAttribute("stroke", d.b); });
+  for (const k of ["a", "b"]) kart.querySelector(`[data-k=${k}] i`).style.background = d[k];
+}
+
+// Takim secme ekranindaki besgen (FootballTeamSelectMenu.cpp SFootballStatPentagon) ayni olculerle: 5 halkali ag, takim renginde
+// yari saydam sekil, koyu murekkep ustune takim rengi kenar, koselerde nokta, koselerde ozellik adi + puan (kirmizi).
+const BESGEN_AD = ["SPEED", "POWER", "ACCURACY", "STAMINA", "HITPOINTS"];
+const MUREKKEP = "#70543A", PUAN_RENK = "#C5503F";
+function besgen(puan, renk) {
+  const W = 320, H = 290, R = Math.max(Math.min((H - 78) / 1.81, (W - 130) / 1.9), 20), C = [W / 2, 38 + R];
+  const kose = (i, v) => { const a = -Math.PI / 2 + 2 * Math.PI * i / 5; return [C[0] + Math.cos(a) * R * v / 5, C[1] + Math.sin(a) * R * v / 5]; };
+  const yol = pts => pts.map(p => p[0].toFixed(1) + "," + p[1].toFixed(1)).join(" ");
+  let s = "";
+  for (let h = 1; h <= 5; h++) s += `<polygon points="${yol([0,1,2,3,4].map(i => kose(i, h)))}" fill="none" stroke="${MUREKKEP}" stroke-opacity="${h == 5 ? .9 : .28}" stroke-width="${h == 5 ? 2 : 1}"/>`;
+  for (let i = 0; i < 5; i++) { const k = kose(i, 5); s += `<line x1="${C[0]}" y1="${C[1]}" x2="${k[0]}" y2="${k[1]}" stroke="${MUREKKEP}" stroke-opacity=".35"/>`; }
+  const sekil = [0,1,2,3,4].map(i => kose(i, Math.min(5, Math.max(1, puan[i]))));
+  s += `<polygon points="${yol(sekil)}" fill="${renk}" fill-opacity=".5" stroke="${MUREKKEP}" stroke-width="5" stroke-linejoin="round"/>`;
+  s += `<polygon points="${yol(sekil)}" fill="none" stroke="${renk}" stroke-width="2.5" stroke-linejoin="round"/>`;
+  for (const p of sekil) s += `<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="${renk}" stroke="${MUREKKEP}" stroke-width="2"/>`;
+  for (let i = 0; i < 5; i++) {
+    const k = kose(i, 5), d = [k[0] - C[0], k[1] - C[1]], L = Math.hypot(...d), u = [d[0] / L, d[1] / L];
+    const adW = BESGEN_AD[i].length * 7.6, blok = 32;
+    const x = Math.min(Math.max(k[0] + u[0] * (adW / 2 + 8), adW / 2), W - adW / 2), y = k[1] + u[1] * (blok / 2 + 5) - blok / 2;
+    s += `<text x="${x}" y="${y + 12}" text-anchor="middle" font-family="Lora" font-weight="600" font-size="11" letter-spacing=".6" fill="${MUREKKEP}">${BESGEN_AD[i]}</text>`;
+    s += `<text x="${x}" y="${y + 29}" text-anchor="middle" font-family="Lora" font-weight="700" font-size="14" fill="${PUAN_RENK}">${puan[i]}</text>`;
+  }
+  return `<svg class="besgen" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${s}</svg>`;
+}
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const liste = document.getElementById("liste");
+for (const t of TAKIMLAR) {
+  const kart = document.createElement("section");
+  kart.className = "kart";
+  const satir = (k, ad) => `<div class="renk" data-k="${k}"><i></i><label>${ad}</label></div>`;
+  const b = t.baslik;
+  const baslik = b ? `
+    <div class="baslik"><div class="kartus">
+      <svg class="yerli" height="56"><text x="50%" y="44" text-anchor="middle" font-family="${esc(b.font)}" font-weight="${b.kalin}" data-olcek="${b.olcek}"
+        ${b.cizgi ? 'data-cizgi="1"' : `stroke="${KONTUR}"`} paint-order="stroke fill" stroke-linejoin="round">${esc(b.yerli)}</text></svg>
+      ${b.en ? `<svg class="en" height="22"><text x="50%" y="17" text-anchor="middle" font-family="Bahnschrift" font-weight="600" font-size="17"
+        stroke="${KONTUR}" stroke-width="2.4" paint-order="stroke fill" stroke-linejoin="round">${esc(b.en)}</text></svg>` : ""}
+    </div><div class="ayrac"></div></div>` : "";
+  kart.innerHTML = `
+    <div class="serit"><span class="ad"></span><span class="ikinci"></span></div>
+    ${baslik}
+    <div class="izgara">
+      <div class="kutu kimlik"><div class="bolum-baslik">Nation</div>
+        <div class="kimlik-ust">
+          <div class="logo">${t.logo ? `<img src="${t.logo}" alt="">` : ""}</div>
+          <div class="bayrak">${t.bayrak ? `<img src="${t.bayrak}" alt="">` : ""}</div>
+        </div>
+        <div class="ulke">${esc(t.country)}</div>
+        <div class="kilic">${t.kilic ? `<img src="${t.kilic}" alt="">` : ""}<div class="kucuk">${esc(t.kilicAd)}</div></div>
+        <div class="renkler">${satir("a", "Primary")}${satir("b", "Secondary")}</div>
+      </div>
+      <div class="kutu"><div class="bolum-baslik">${esc(t.unvan || "Ruler")}</div>
+        <div class="hukumdar">${t.hukumdar ? `<img src="${t.hukumdar}" alt="">` : ""}</div>
+      </div>
+      <div class="kutu"><div class="bolum-baslik">Team stats</div>${besgen(t.puan, hexOf(t.a))}</div>
+      <div class="kutu yetenek-k"><div class="bolum-baslik">Special ability</div>${t.yetenek ? `
+        <div class="resim">${t.yetenek.resim ? `<img src="${t.yetenek.resim}" alt="">` : ""}</div>
+        <div class="adi">${esc(t.yetenek.ad)}</div>
+        <div class="acik">${esc(t.yetenek.aciklama)}</div>
+        <div class="olcu">${t.yetenek.olcu.map(([k, v]) => `<span>${esc(k)} <b>${esc(v)}</b></span>`).join("")}</div>` : ""}
+      </div>
+      <div class="kutu kale"><div class="bolum-baslik">Goal</div>${t.kale ? `<img src="${t.kale}" alt="">` : ""}<div class="kucuk">${esc(t.kaleAd)}</div></div>
+      <div class="kutu saha"><div class="bolum-baslik">Home pitch</div>${t.saha ? `
+        <div class="doku" style="background-image:url('${t.saha.doku}')"></div>
+        <div class="adi">${esc(t.saha.zemin)}</div>
+        <div class="hava"><span class="ikon">${t.saha.ikon}</span><span>${esc(t.saha.hava)}${!t.saha.acik ? ` <span class="kucuk">· intensity ${t.saha.yagis}</span>` : ""}</span></div>` : ""}
+      </div>
+    </div>
+    <div class="kadro"><div class="bolum-baslik">Squad</div><div class="sira">${t.kadro.map(o => `<div class="oyuncu">
+      <div class="res">${o.resim ? `<img src="${o.resim}" alt="">` : ""}</div>
+      ${b ? `<svg height="30"><text x="50%" y="24" text-anchor="middle" font-family="${esc(b.font)}" font-weight="${b.kalin}" font-size="${Math.round(20 * b.olcek)}"
+        class="oyuncu-ad" ${b.cizgi ? 'data-cizgi="1"' : `stroke="${KONTUR}"`} stroke-width="3" paint-order="stroke fill" stroke-linejoin="round">${esc(o.yerli)}</text></svg>` : ""}
+      ${o.latin !== o.yerli ? `<div class="latin">${esc(o.latin)}</div>` : `<div class="latin">&nbsp;</div>`}
+      <div class="bilgi">${o.boy ? o.boy + " cm" : ""}${o.hiz ? " · speed ×" + o.hiz : ""}</div></div>`).join("")}</div></div>
+    ${t.poster ? `<div class="poster"><div class="bolum-baslik">Team screen (in game)</div><img src="${t.poster}" alt=""></div>` : ""}`;
+  kart.querySelector(".ad").textContent = t.name;
+  liste.appendChild(kart);
+  ciz(t, kart);
+}
+
+// Takim adlari her kartta ayni harf boyunda (oyundaki gibi): en uzun ad karta sigacak tek bir olcek.
+function adlariOlcekle() {
+  // kartusta tek satir: solda kendi dilindeki ad, saginda Ingilizcesi; ikisi birlikte ortada. Harf boyu her kartta ayni (en uzun ada gore).
+  const yazilar = [...document.querySelectorAll(".baslik svg.yerli text")];
+  const TABAN = 40, ARA = 22;
+  const genislik = x => x.getComputedTextLength() + 2 * +x.getAttribute("stroke-width") + 6;
+  const boyutla = x => { const w = genislik(x); x.ownerSVGElement.setAttribute("width", w.toFixed(1)); x.setAttribute("x", (w / 2).toFixed(1)); };
+  document.querySelectorAll(".baslik svg.en text").forEach(x => { x.setAttribute("font-size", 21); x.setAttribute("stroke-width", 2.8); x.setAttribute("y", 22); x.ownerSVGElement.setAttribute("height", 30); boyutla(x); });
+  yazilar.forEach(x => { x.setAttribute("font-size", TABAN * +x.dataset.olcek); x.setAttribute("stroke-width", TABAN * +x.dataset.olcek * 0.11); });
+  let k = 1;
+  for (const x of yazilar) {
+    const kartus = x.closest(".kartus"), en = kartus.querySelector("svg.en");
+    // sabit kartus genisligi (A4 baskidaki ic genislik): ekran ve baski ayni boyu verir, pencere genisligine bagli degil
+    const yer = 860 - (en ? +en.getAttribute("width") + ARA : 0) - 10;
+    const w = x.getComputedTextLength() + TABAN * 0.25;
+    if (w > 0 && yer > 0) k = Math.min(k, yer / w);
+  }
+  yazilar.forEach(x => { const fs = TABAN * k * +x.dataset.olcek; x.setAttribute("font-size", fs); x.setAttribute("stroke-width", fs * 0.11); boyutla(x); });
+}
+// Oyuncu adlari: butun kartlarda ayni harf yuksekligi. Yukseklik her takimin kendi yazisinin (latin, kana, hangul, hiyeroglif...)
+// harf ustu olcusunden bulunur, takim icinde her ad ayni boyda. Kutuya sigmayan uzun ad yalniz yatayda daraltilir, boyu kuculmez.
+function oyuncuAdlariniOlcekle() {
+  const c = document.createElement("canvas").getContext("2d"), HEDEF = 15, OLCU = 100;
+  for (const kart of document.querySelectorAll(".kart")) {
+    const yazilar = [...kart.querySelectorAll("text.oyuncu-ad")];
+    if (!yazilar.length) continue;
+    const x0 = yazilar[0];
+    c.font = `${x0.getAttribute("font-weight")} ${OLCU}px ${x0.getAttribute("font-family")}`;
+    const ust = Math.max(...yazilar.map(x => c.measureText(x.textContent).actualBoundingBoxAscent));
+    const fs = ust > 0 ? OLCU * HEDEF / ust : 20;
+    for (const x of yazilar) {
+      x.removeAttribute("textLength"); x.removeAttribute("lengthAdjust");
+      x.setAttribute("font-size", fs.toFixed(2)); x.setAttribute("stroke-width", (fs * .14).toFixed(2)); x.setAttribute("y", 22);
+      const kutu = x.ownerSVGElement.getBoundingClientRect().width - 8;
+      if (kutu > 0 && x.getComputedTextLength() > kutu) { x.setAttribute("textLength", kutu.toFixed(1)); x.setAttribute("lengthAdjust", "spacingAndGlyphs"); }
+    }
+  }
+}
+// "The Teams" sayfasindaki ozet tablo: her takim bir satir (arma, ulke, takim, hukumdar unvani, ozel silah, kilic)
+document.querySelector("#takim-listesi tbody").innerHTML = TAKIMLAR.map(t => `<tr>
+  <td>${t.logo ? `<img class="liste-logo" src="${t.logo}" alt="">` : ""}</td><td>${esc(t.country)}</td><td><b>${esc(t.name)}</b></td>
+  <td>${esc(t.unvan || "")}</td><td>${t.yetenek ? esc(t.yetenek.ad) : ""}</td><td>${esc(t.kilicAd || "")}</td></tr>`).join("");
+
+const hepsiniOlcekle = () => { adlariOlcekle(); oyuncuAdlariniOlcekle(); };
+document.fonts.ready.then(hepsiniOlcekle);
+window.addEventListener("resize", hepsiniOlcekle);
+
+</script>
+</body>
+</html>
