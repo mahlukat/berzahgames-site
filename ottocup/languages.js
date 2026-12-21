@@ -18,6 +18,16 @@
   const supportedLanguages = document.querySelector("[data-supported-languages]");
   const nav = document.querySelector(".languages");
   const status = document.querySelector(".language-status");
+  const logo = document.querySelector("[data-ottocup-logo]");
+  const originalLogo = [logo.getAttribute("src"), logo.alt];
+  const chineseLogo = ["assets/ottocup-logo-zh.webp", "奥托杯：手绘街头足球"];
+  const localizedLogos = new Map([
+    ["ja", ["assets/ottocup-logo-ja.webp", "オットカップ：手描きストリートサッカー"]],
+    ["ko", ["assets/ottocup-logo-ko.webp", "오토컵: 손그림 스트리트 축구"]],
+    ["zh-Hans", chineseLogo],
+    ["zh-Hant", ["assets/ottocup-logo-zh.webp", "奧托盃：手繪街頭足球"]],
+    ["ru", ["assets/ottocup-logo-ru.webp", "Оттокуп: рисованный уличный футбол"]]
+  ]);
   const title = document.title;
   const messages = [...document.querySelectorAll(selector)]
     .map(node => ({ node, key: clean(node.textContent), children: [...node.childNodes] }))
@@ -52,6 +62,9 @@
       }
       document.title = catalog[title] || title;
       document.documentElement.lang = code;
+      const [logoSrc, logoAlt] = localizedLogos.get(code) || originalLogo;
+      if (logo.getAttribute("src") !== logoSrc) logo.src = logoSrc;
+      logo.alt = logoAlt;
       buttons.get(active).setAttribute("aria-pressed", "false");
       buttons.get(code).setAttribute("aria-pressed", "true");
       active = code;
