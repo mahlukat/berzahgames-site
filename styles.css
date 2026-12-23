@@ -42,60 +42,14 @@ body.nav-open {
   overflow: hidden;
 }
 
-.space-backdrop {
-  position: absolute;
-  top: 0;
-  left: 0;
-  z-index: 16;
-  width: 100%;
-  min-height: 100vh;
-  pointer-events: none;
-  background:
-    linear-gradient(90deg, rgba(16, 16, 16, 0.82), rgba(16, 16, 16, 0.28), rgba(16, 16, 16, 0.82)),
-    linear-gradient(0deg, rgba(16, 16, 16, 0.92), rgba(16, 16, 16, 0.24) 42%, rgba(16, 16, 16, 0.88)),
-    url("assets/backgrounds/milky-way-zodiacal-light.jpg") top center / 100% auto repeat-y;
-  opacity: 0.62;
-  mix-blend-mode: lighten;
-}
-
-.ambient-dust {
-  position: absolute;
-  top: 0;
+.pixel-field {
+  position: fixed;
+  top: var(--header);
   left: 0;
   z-index: 18;
-  width: 100%;
-  min-height: 100vh;
-  overflow: hidden;
   pointer-events: none;
-  mix-blend-mode: screen;
-}
-
-.dust-particle {
-  --dust-alpha: 0.5;
-  --dust-blur: 0px;
-  --dust-fall: 180px;
-  position: absolute;
-  width: var(--dust-size);
-  height: var(--dust-size);
-  border-radius: 999px;
-  background: rgba(255, 255, 255, var(--dust-alpha));
-  box-shadow:
-    0 0 calc(var(--dust-size) * 5) rgba(57, 198, 192, calc(var(--dust-alpha) * 0.55)),
-    0 0 calc(var(--dust-size) * 9) rgba(242, 59, 125, calc(var(--dust-alpha) * 0.18));
-  filter: blur(var(--dust-blur));
-  opacity: var(--dust-alpha);
-  transform: translate3d(0, 0, 0);
-  animation: dustFall var(--dust-duration) linear var(--dust-delay) infinite;
-}
-
-.cursor-trail {
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  width: 100vw;
-  height: 100vh;
-  pointer-events: none;
-  mix-blend-mode: screen;
+  image-rendering: crisp-edges;
+  image-rendering: pixelated;
 }
 
 img {
@@ -1286,16 +1240,6 @@ address a {
   color: var(--muted);
 }
 
-@keyframes dustFall {
-  from {
-    transform: translate3d(0, calc(var(--dust-fall) * -0.08), 0);
-  }
-
-  to {
-    transform: translate3d(0, var(--dust-fall), 0);
-  }
-}
-
 @keyframes workSliderDrift {
   from {
     transform: translate3d(0, 0, 0);
@@ -1647,7 +1591,6 @@ address a {
     flex-direction: column;
   }
 
-  .dust-particle,
   .hero-media::before,
   .hero-media::after,
   .fx-grid,
@@ -1780,17 +1723,5 @@ address a {
   .glitch-char {
     opacity: 1;
     transform: none;
-  }
-
-  .cursor-trail {
-    display: none;
-  }
-
-  .dust-particle {
-    animation: none;
-  }
-
-  .space-backdrop {
-    opacity: 0.48;
   }
 }

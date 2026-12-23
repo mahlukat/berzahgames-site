@@ -7,9 +7,7 @@ const formNote = document.querySelector("[data-form-note]");
 const hero = document.querySelector(".hero");
 const glitchTitle = document.querySelector("[data-glitch-text]");
 const parallaxLayers = document.querySelectorAll("[data-parallax-layer]");
-const cursorTrail = document.querySelector("[data-cursor-trail]");
-const ambientDust = document.querySelector(".ambient-dust");
-const spaceBackdrop = document.querySelector(".space-backdrop");
+const pixelField = document.querySelector("[data-pixel-field]");
 const youtubeHero = document.querySelector("[data-youtube-hero]");
 const heroVideoToggle = document.querySelector("[data-hero-video-toggle]");
 const workSlider = document.querySelector("[data-work-slider]");
@@ -760,7 +758,7 @@ document.querySelectorAll("[data-language-switcher] button").forEach((button) =>
 
 applyStaticTranslations();
 
-if (hero && !reduceMotion) {
+if (hero && !reduceMotion && parallaxLayers.length) {
   parallaxLayers.forEach((layer) => {
     layer.style.setProperty("--layer-speed", layer.dataset.speed || "1");
   });
@@ -1512,169 +1510,245 @@ if (fabWorks && fabProjects.length) {
   }
 }
 
-if (cursorTrail && !reduceMotion) {
-  const context = cursorTrail.getContext("2d");
-  const points = [];
-  const maxPoints = 34;
-  let width = 0;
-  let height = 0;
-  let pixelRatio = 1;
-  let lastPointTime = 0;
-  let lastPointerInput = 0;
-  let idlePhase = 0;
+if (pixelField) {
+  // One low-resolution canvas (1 canvas pixel = 1 on-screen cell) scaled up with
+  // image-rendering: pixelated. A whole frame is a single small putImageData call.
+  const context = pixelField.getContext("2d");
+  const CELL = 4;
+  const TICK_MS = 1000 / 24;
+  const LEVELS = 4;
+  const HEAT_RADIUS = 11;
+  const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map((value) => (value + 0.5) / 16);
+  const SINE = new Float32Array(1024);
 
-  const resizeTrail = () => {
-    pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
-    width = window.innerWidth;
-    height = window.innerHeight;
-    cursorTrail.width = Math.floor(width * pixelRatio);
-    cursorTrail.height = Math.floor(height * pixelRatio);
-    cursorTrail.style.width = `${width}px`;
-    cursorTrail.style.height = `${height}px`;
-    context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
-  };
+  for (let index = 0; index < 1024; index += 1) {
+    SINE[index] = Math.sin((index / 1024) * Math.PI * 2);
+  }
 
-  const addTrailPoint = (event) => {
-    const now = performance.now();
+  // Colours packed as little-endian ABGR, one entry per brightness level.
+  const ramp = (red, green, blue, maxAlpha) =>
+    Uint32Array.from({ length: LEVELS + 1 }, (_, level) => {
+      const alpha = Math.round((level / LEVELS) * maxAlpha * 255);
 
-    if (now - lastPointTime < 8) {
-      return;
-    }
-
-    points.push({
-      x: event.clientX,
-      y: event.clientY,
-      age: 0,
+      return ((alpha << 24) | (blue << 16) | (green << 8) | red) >>> 0;
     });
 
-    if (points.length > maxPoints) {
-      points.shift();
+  const STAR_RAMPS = [ramp(246, 241, 234, 0.85), ramp(57, 198, 192, 0.9), ramp(242, 59, 125, 0.85)];
+  const CLOUD_TEAL = ramp(57, 198, 192, 0.2);
+  const CLOUD_PINK = ramp(242, 59, 125, 0.17);
+  const HEAT_RAMP = ramp(120, 232, 224, 0.8);
+
+  let cols = 0;
+  let rows = 0;
+  let image = null;
+  let pixels = null;
+  let heat = null;
+  let warpX = null;
+  let stars = [];
+  let heatActive = false;
+  let pointer = null;
+  let lastStamp = null;
+  let lastTick = 0;
+
+  const buildField = () => {
+    const top = pixelField.getBoundingClientRect().top;
+    const nextCols = Math.ceil(window.innerWidth / CELL);
+    const nextRows = Math.ceil(Math.max(1, window.innerHeight - top) / CELL);
+
+    // Mobile browsers fire resize while the address bar collapses; keep the field
+    // unless the width changed or it no longer covers the viewport.
+    if (nextCols === cols && nextRows <= rows) {
+      return false;
     }
 
-    lastPointTime = now;
-    lastPointerInput = now;
+    cols = nextCols;
+    rows = nextRows;
+    pixelField.width = cols;
+    pixelField.height = rows;
+    pixelField.style.width = `${cols * CELL}px`;
+    pixelField.style.height = `${rows * CELL}px`;
+    image = context.createImageData(cols, rows);
+    pixels = new Uint32Array(image.data.buffer);
+    heat = new Float32Array(cols * rows);
+    warpX = new Float32Array(cols);
+    heatActive = false;
+    lastStamp = null;
+
+    stars = Array.from({ length: Math.round((cols * rows) / 300) }, () => {
+      const tint = Math.random();
+
+      return {
+        x: Math.floor(Math.random() * cols),
+        y: Math.random() * rows,
+        phase: Math.random() * Math.PI * 2,
+        speed: 0.5 + Math.random() * 1.9,
+        drift: 0.25 + Math.random() * 1.1,
+        depth: 0.06 + Math.random() * 0.3,
+        ramp: STAR_RAMPS[tint < 0.62 ? 0 : tint < 0.86 ? 1 : 2],
+        big: Math.random() < 0.14,
+      };
+    });
+
+    return true;
   };
 
-  const addIdlePoint = () => {
-    const now = performance.now();
+  const stampHeat = (centerX, centerY) => {
+    const minX = Math.max(0, Math.floor(centerX - HEAT_RADIUS));
+    const maxX = Math.min(cols - 1, Math.ceil(centerX + HEAT_RADIUS));
+    const minY = Math.max(0, Math.floor(centerY - HEAT_RADIUS));
+    const maxY = Math.min(rows - 1, Math.ceil(centerY + HEAT_RADIUS));
 
-    if (now - lastPointerInput < 1600 || width < 1 || height < 1) {
+    for (let y = minY; y <= maxY; y += 1) {
+      for (let x = minX; x <= maxX; x += 1) {
+        const value = 1 - Math.hypot(x - centerX, y - centerY) / HEAT_RADIUS;
+        const index = y * cols + x;
+
+        if (value > heat[index]) {
+          heat[index] = value;
+        }
+      }
+    }
+
+    heatActive = true;
+  };
+
+  const feedPointer = () => {
+    if (!pointer) {
+      lastStamp = null;
       return;
     }
 
-    idlePhase += 0.026;
-    const x = width * (0.5 + Math.cos(idlePhase * 0.72) * 0.22);
-    const y = height * (0.48 + Math.sin(idlePhase) * 0.16);
+    const from = lastStamp || pointer;
+    const distance = Math.hypot(pointer.x - from.x, pointer.y - from.y);
+    const steps = Math.min(24, Math.max(1, Math.ceil(distance / (HEAT_RADIUS * 0.5))));
 
-    points.push({ x, y, age: 0.18 });
+    for (let step = 1; step <= steps; step += 1) {
+      const amount = step / steps;
 
-    if (points.length > maxPoints) {
-      points.shift();
+      stampHeat(from.x + (pointer.x - from.x) * amount, from.y + (pointer.y - from.y) * amount);
     }
+
+    lastStamp = pointer;
+    pointer = null;
   };
 
-  const drawTrail = () => {
-    addIdlePoint();
-    context.clearRect(0, 0, width, height);
+  const render = (time) => {
+    const scroll = window.scrollY / CELL;
+    const cloudShift = Math.floor(scroll * 0.3);
+    const phaseA = time * 17;
+    const phaseB = time * -11;
+    const phaseC = time * 7;
 
-    for (let index = points.length - 1; index >= 0; index -= 1) {
-      points[index].age += 0.018;
+    pixels.fill(0);
 
-      if (points[index].age >= 1) {
-        points.splice(index, 1);
+    for (let x = 0; x < cols; x += 1) {
+      warpX[x] = SINE[(x * 5 + phaseC) & 1023] * 110;
+    }
+
+    // Drifting nebula: a slow sine field thresholded through a Bayer matrix.
+    for (let y = 0; y < rows; y += 1) {
+      const worldY = y + cloudShift;
+      const warpY = SINE[(worldY * 6 - phaseC) & 1023] * 96 + phaseA;
+      const rowPhase = worldY * 3 + phaseB;
+      const bayerRow = (worldY & 3) << 2;
+      let index = y * cols;
+
+      for (let x = 0; x < cols; x += 1, index += 1) {
+        const waveA = SINE[(x * 4 + warpY) & 1023];
+        const waveB = SINE[(rowPhase + warpX[x]) & 1023];
+        const density = (waveA + waveB + SINE[((x + worldY) * 2 + phaseC) & 1023] * 0.6 - 1.3) * 0.3;
+
+        if (density > BAYER[bayerRow | (x & 3)]) {
+          // The colour split is dithered too, so teal fades into pink instead of meeting at an edge.
+          const pink = (waveB - waveA) * 0.9 + 0.5 > BAYER[((worldY + 2) & 3) << 2 | ((x + 1) & 3)];
+
+          pixels[index] = (pink ? CLOUD_PINK : CLOUD_TEAL)[density > 0.26 ? 4 : 3];
+        }
       }
     }
 
-    if (points.length > 1) {
-      for (let index = 1; index < points.length; index += 1) {
-        const previous = points[index - 1];
-        const current = points[index];
-        const life = 1 - current.age;
-        const widthFactor = index / points.length;
+    // Pointer glow: dithered halo that cools off behind the cursor.
+    if (heatActive) {
+      heatActive = false;
 
-        context.beginPath();
-        context.moveTo(previous.x, previous.y);
-        context.lineTo(current.x, current.y);
-        context.lineWidth = Math.max(1.1, 8 * widthFactor * life);
-        context.strokeStyle = `rgba(57, 198, 192, ${0.52 * life})`;
-        context.shadowBlur = 26 * life;
-        context.shadowColor = `rgba(242, 59, 125, ${0.58 * life})`;
-        context.lineCap = "round";
-        context.lineJoin = "round";
-        context.stroke();
+      for (let y = 0, index = 0; y < rows; y += 1) {
+        const bayerRow = (y & 3) << 2;
 
-        context.beginPath();
-        context.arc(current.x, current.y, Math.max(1.2, 3.5 * life), 0, Math.PI * 2);
-        context.fillStyle = `rgba(255, 255, 255, ${0.24 * life})`;
-        context.fill();
+        for (let x = 0; x < cols; x += 1, index += 1) {
+          const value = heat[index];
+
+          if (value === 0) {
+            continue;
+          }
+
+          if (value > BAYER[bayerRow | (x & 3)] * 0.92) {
+            pixels[index] = HEAT_RAMP[value > 0.72 ? 4 : value > 0.42 ? 3 : 2];
+          }
+
+          heat[index] = value < 0.03 ? 0 : value * 0.9;
+          heatActive = true;
+        }
       }
     }
 
-    requestAnimationFrame(drawTrail);
-  };
+    // Twinkling pixel stars with a little scroll parallax.
+    for (let index = 0; index < stars.length; index += 1) {
+      const star = stars[index];
+      const level = Math.round((0.5 + 0.5 * Math.sin(star.phase + time * star.speed)) * LEVELS);
 
-  resizeTrail();
-  window.addEventListener("resize", resizeTrail);
-  window.addEventListener("pointermove", addTrailPoint, { passive: true });
-  window.addEventListener("mousemove", addTrailPoint, { passive: true });
-  window.addEventListener("pointerleave", () => points.splice(0, points.length));
-  drawTrail();
-}
+      if (level === 0) {
+        continue;
+      }
 
-if (ambientDust) {
-  const renderDust = () => {
-    const pageHeight = Math.max(
-      document.body.scrollHeight,
-      document.documentElement.scrollHeight,
-      window.innerHeight
-    );
-    const pageWidth = Math.max(document.documentElement.clientWidth, window.innerWidth);
-    const particleCount = Math.min(520, Math.max(180, Math.round((pageHeight * pageWidth) / 26000)));
-    const fragment = document.createDocumentFragment();
+      const rawY = (star.y + time * star.drift - scroll * star.depth) % rows;
+      const y = Math.floor(rawY < 0 ? rawY + rows : rawY);
+      const offset = y * cols + star.x;
 
-    ambientDust.textContent = "";
-    ambientDust.style.height = `${pageHeight}px`;
+      pixels[offset] = star.ramp[level];
 
-    for (let index = 0; index < particleCount; index += 1) {
-      const particle = document.createElement("span");
-      const size = 0.8 + Math.random() * 2.2;
-      const alpha = 0.24 + Math.random() * 0.42;
-      const fall = 90 + Math.random() * 260;
-      const duration = 18 + Math.random() * 34;
-      const delay = Math.random() * -duration;
+      if (star.big && level === LEVELS) {
+        const arm = star.ramp[2];
 
-      particle.className = "dust-particle";
-      particle.style.left = `${Math.random() * 100}%`;
-      particle.style.top = `${Math.random() * pageHeight}px`;
-      particle.style.setProperty("--dust-size", `${size.toFixed(2)}px`);
-      particle.style.setProperty("--dust-alpha", alpha.toFixed(2));
-      particle.style.setProperty("--dust-blur", `${(Math.random() * 0.8).toFixed(2)}px`);
-      particle.style.setProperty("--dust-fall", `${fall.toFixed(0)}px`);
-      particle.style.setProperty("--dust-duration", `${duration.toFixed(2)}s`);
-      particle.style.setProperty("--dust-delay", `${delay.toFixed(2)}s`);
-      fragment.appendChild(particle);
+        if (star.x > 0) pixels[offset - 1] = arm;
+        if (star.x < cols - 1) pixels[offset + 1] = arm;
+        if (y > 0) pixels[offset - cols] = arm;
+        if (y < rows - 1) pixels[offset + cols] = arm;
+      }
     }
 
-    ambientDust.appendChild(fragment);
+    context.putImageData(image, 0, 0);
   };
 
-  renderDust();
-  window.addEventListener("resize", renderDust);
-}
+  const tick = (now) => {
+    requestAnimationFrame(tick);
 
-if (spaceBackdrop) {
-  const syncSpaceBackdropHeight = () => {
-    const pageHeight = Math.max(
-      document.body.scrollHeight,
-      document.documentElement.scrollHeight,
-      window.innerHeight
+    if (now - lastTick < TICK_MS - 2) {
+      return;
+    }
+
+    lastTick = now;
+    feedPointer();
+    render(now / 1000);
+  };
+
+  buildField();
+
+  if (reduceMotion) {
+    render(0);
+    window.addEventListener("resize", () => buildField() && render(0));
+  } else {
+    window.addEventListener("resize", buildField);
+    window.addEventListener(
+      "pointermove",
+      (event) => {
+        const rect = pixelField.getBoundingClientRect();
+
+        pointer = { x: (event.clientX - rect.left) / CELL, y: (event.clientY - rect.top) / CELL };
+      },
+      { passive: true }
     );
-
-    spaceBackdrop.style.height = `${pageHeight}px`;
-  };
-
-  syncSpaceBackdropHeight();
-  window.addEventListener("resize", syncSpaceBackdropHeight);
+    requestAnimationFrame(tick);
+  }
 }
 
 contactForm?.addEventListener("submit", (event) => {
