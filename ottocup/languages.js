@@ -25,7 +25,8 @@
     ["ja", ["assets/ottocup-logo-ja.webp", "オットカップ：手描きストリートサッカー"]],
     ["ko", ["assets/ottocup-logo-ko.webp", "오토컵: 손그림 스트리트 축구"]],
     ["zh-Hans", chineseLogo],
-    ["zh-Hant", ["assets/ottocup-logo-zh.webp", "奧托盃：手繪街頭足球"]],
+    ["zh-Hant", ["assets/ottocup-logo-zh-hant.webp", "奧托盃：手繪街頭足球"]],
+    ["th", ["assets/ottocup-logo-th.webp", "ออตโตคัพ: ฟุตบอลข้างถนนภาพวาดมือ"]],
     ["ru", ["assets/ottocup-logo-ru.webp", "Оттокуп: рисованный уличный футбол"]]
   ]);
   const title = document.title;
