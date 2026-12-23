@@ -93,6 +93,16 @@ const vrProjects = [
 
 const gameProjects = [
   {
+    id: "ottocup",
+    title: "Ottocup",
+    kicker: "Steam game",
+    image: "ottocup/assets/7323fea51add.webp",
+    steamUrl: "https://store.steampowered.com/app/5471340/",
+    description:
+      "An arcade street-football game drawn in the style of Ottoman miniature painting: paper cut-out players, no referee, no goalkeepers and thirteen nations on the pitch.",
+    tags: ["Street football", "Ottoman miniature", "Steam"],
+  },
+  {
     title: "Retro Racer",
     kicker: "Steam game",
     videoId: "h4O1EPm-Yq8",
@@ -618,6 +628,7 @@ const projectText = {
     },
     games: {
       h4O1EPm_Yq8: {},
+      ottocup: { kicker: "Steam oyunu", description: "Osmanlı minyatürleri tarzında çizilmiş bir arcade sokak futbolu oyunu: kâğıttan kesilmiş futbolcular, hakemsiz ve kalecisiz maçlar, sahada on üç millet.", tags: ["Sokak futbolu", "Osmanlı minyatürü", "Steam"] },
       "h4O1EPm-Yq8": { kicker: "Steam oyunu", description: "Synthwave atmosferi, zaman mücadeleleri ve serbest sürüş modu olan neon 80'ler esintili yarış oyunu.", tags: ["Yarış", "Synthwave", "Steam"] },
       gDbSyIQZEhI: { kicker: "Steam oyunu", description: "3D ortamlar ve Unreal Engine fizik sistemiyle geliştirilen Orta Çağ Osmanlı temalı beat 'em up projesi.", tags: ["Beat 'em up", "Osmanlı", "Unreal Engine"] },
       m5GQDoroWQc: { kicker: "Steam oyunu", description: "Orta Asya Türk mitolojisinden ilham alan, el çizimi pixel art ve hikaye odaklı keşif içeren fantastik aksiyon macera.", tags: ["Aksiyon macera", "Mitoloji", "Pixel art"] },
@@ -646,6 +657,7 @@ projectText.ar = {
     "9Ho_hkZSbZE": { description: "لعبة VR لجمع النفايات صممت لمركز محاكاة Ankara Millet Bahcesi ضمن مشروع صفر نفايات.", tags: ["لعبة VR", "مشروع عام", "تعليم"] },
   },
   games: {
+    ottocup: { kicker: "لعبة Steam", description: "لعبة كرة قدم شوارع أركيد مرسومة بأسلوب المنمنمات العثمانية: لاعبون من قصاصات الورق، بلا حكم ولا حراس مرمى، وثلاث عشرة أمة في الملعب.", tags: ["كرة قدم الشوارع", "منمنمات عثمانية", "Steam"] },
     "h4O1EPm-Yq8": { kicker: "لعبة Steam", description: "لعبة سباق بأسلوب synthwave مستوحاة من الثمانينات مع تحديات زمنية وقيادة حرة.", tags: ["سباق", "Synthwave", "Steam"] },
     gDbSyIQZEhI: { kicker: "لعبة Steam", description: "مشروع beat 'em up بطابع عثماني في العصور الوسطى مع بيئات ثلاثية الأبعاد وفيزياء Unreal Engine.", tags: ["قتال", "عثماني", "Unreal Engine"] },
     m5GQDoroWQc: { kicker: "لعبة Steam", description: "مغامرة أكشن خيالية مستوحاة من أساطير الأتراك في آسيا الوسطى مع pixel art مرسوم يدوياً.", tags: ["أكشن", "أساطير", "Pixel art"] },
@@ -673,6 +685,7 @@ projectText.zh = {
     "9Ho_hkZSbZE": { description: "为 Ankara Millet Bahcesi 仿真中心零废弃项目制作的垃圾收集 VR 游戏。", tags: ["VR 游戏", "公共项目", "教育"] },
   },
   games: {
+    ottocup: { kicker: "Steam 游戏", description: "一款以奥斯曼细密画风格绘制的街机街头足球游戏：纸偶球员，没有裁判，没有守门员，十三个国家同场竞技。", tags: ["街头足球", "奥斯曼细密画", "Steam"] },
     "h4O1EPm-Yq8": { kicker: "Steam 游戏", description: "霓虹 80 年代风格的 synthwave 赛车游戏，包含计时挑战和自由驾驶。", tags: ["赛车", "Synthwave", "Steam"] },
     gDbSyIQZEhI: { kicker: "Steam 游戏", description: "中世纪奥斯曼主题 beat 'em up 项目，包含 3D 环境和 Unreal Engine 物理。", tags: ["动作格斗", "奥斯曼", "Unreal Engine"] },
     m5GQDoroWQc: { kicker: "Steam 游戏", description: "受中亚突厥神话启发的奇幻动作冒险，采用手绘像素美术和剧情探索。", tags: ["动作冒险", "神话", "像素美术"] },
@@ -700,6 +713,7 @@ projectText.ru = {
     "9Ho_hkZSbZE": { description: "VR-игра по сбору мусора для симуляционного центра Ankara Millet Bahcesi в рамках проекта Zero Waste.", tags: ["VR-игра", "Публичный проект", "Образование"] },
   },
   games: {
+    ottocup: { kicker: "Игра в Steam", description: "Аркадный уличный футбол в стиле османской миниатюры: игроки — бумажные куклы, нет ни судьи, ни вратарей, а на поле встречаются тринадцать народов.", tags: ["Уличный футбол", "Османская миниатюра", "Steam"] },
     "h4O1EPm-Yq8": { kicker: "Игра в Steam", description: "Неоновая гоночная игра в стиле 80-х и synthwave с временными испытаниями и свободной ездой.", tags: ["Гонки", "Synthwave", "Steam"] },
     gDbSyIQZEhI: { kicker: "Игра в Steam", description: "Средневековый османский beat 'em up с 3D-окружением и физикой Unreal Engine.", tags: ["Beat 'em up", "Османы", "Unreal Engine"] },
     m5GQDoroWQc: { kicker: "Игра в Steam", description: "Фэнтези action-adventure по мотивам тюркской мифологии Центральной Азии с рисованным pixel art.", tags: ["Action-adventure", "Мифология", "Pixel art"] },
@@ -720,7 +734,7 @@ projectText.ru = {
 };
 
 const localizeProject = (project, collection) => {
-  const localized = projectText[currentLanguage]?.[collection]?.[project.videoId] || {};
+  const localized = projectText[currentLanguage]?.[collection]?.[project.videoId || project.id] || {};
   return { ...project, ...localized, tags: localized.tags || project.tags };
 };
 
@@ -1089,6 +1103,7 @@ if (vrWorks && vrProjects.length) {
 
 if (gameWorks && gameProjects.length) {
   const video = gameWorks.querySelector("[data-game-video]");
+  const still = gameWorks.querySelector("[data-game-image]");
   const kicker = gameWorks.querySelector("[data-game-kicker]");
   const title = gameWorks.querySelector("[data-game-title]");
   const description = gameWorks.querySelector("[data-game-description]");
@@ -1119,11 +1134,23 @@ if (gameWorks && gameProjects.length) {
     }
 
     const view = localizeProject(project, "games");
+    const showsStill = Boolean(view.image);
     activeProjectIndex = projectIndex;
 
+    // A game without a YouTube trailer shows a screenshot in place of the player.
     if (video) {
+      video.hidden = showsStill;
       video.title = view.title;
-      video.src = getVideoUrl(view.videoId);
+      video.src = showsStill ? "about:blank" : getVideoUrl(view.videoId);
+    }
+
+    if (still) {
+      still.hidden = !showsStill;
+
+      if (showsStill) {
+        still.src = view.image;
+        still.alt = view.title;
+      }
     }
 
     if (kicker) {
@@ -1171,7 +1198,7 @@ if (gameWorks && gameProjects.length) {
     card.className = "vr-card";
     card.type = "button";
     card.setAttribute("aria-pressed", "false");
-    image.src = getThumbnailUrl(view.videoId);
+    image.src = view.image || getThumbnailUrl(view.videoId);
     image.alt = "";
     image.loading = "lazy";
     image.decoding = "async";
